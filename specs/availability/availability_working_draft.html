@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>OSLC Availability Specification</title>
+    <meta charset='utf-8'>
+    <script src='http://www.w3.org/Tools/respec/respec-w3c-common'
+            async class='remove'></script>
+    <script class='remove'>
+      var respecConfig = {
+          // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
+          specStatus:           "WD",
+          
+          // the specification's short name, as in http://www.w3.org/TR/short-name/
+          shortName:            "availability",
+
+          // if your specification has a subtitle that goes below the main
+          // formal title, define it here
+          subtitle   :  "an excellent document",
+
+          // if you wish the publication date to be other than the last modification, set this
+          // publishDate:  "2009-08-06",
+
+          // if the specification's copyright date is a range of years, specify
+          // the start date here:
+          // copyrightStart: "2005"
+
+          // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
+          // and its maturity status
+          // previousPublishDate:  "1977-03-15",
+          // previousMaturity:  "WD",
+          
+          // if there a publicly available Editor's Draft, this is the link
+          edDraftURI:           "https://www.oasis-open.org/apps/org/workgroup/oslc-automation/TODO",
+
+          // if this is a LCWD, uncomment and set the end of its review period
+          // lcEnd: "2009-08-05",
+
+          // editors, add as many as you like
+          // only "name" is required
+          editors:  [
+              {
+                  name:       "Tim Friessinger"
+              ,   mailto:     "tfriess@de.ibm.com"
+              ,   company:    "IBM"
+              ,   companyURL: "http://www.ibm.com/"
+              },
+              {
+                  name:       "Jürgen Holtz"
+              ,   mailto:     "holtz@de.ibm.com"
+              ,   company:    "IBM"
+              ,   companyURL: "http://www.ibm.com/"
+              },
+          ],
+          
+          // local reference biblio 
+          localBiblio:  {
+    		"OSLC-CORE": {
+        		title:    "OSLC Core Specification",
+    	    	href:     "http://open-services.net/workgroups/core/"
+    		},
+    		"OSLC-AUTO": {
+        		title:    "OSLC Automation Specification",
+    	    	href:     "http://open-services.net/workgroups/automation-tc/"
+    		},
+    		"OSLC-RECONCIL": {
+    			title:	"OSLC Reconciliation Specification",
+    			href:	"http://open-services.net/wiki/reconciliation/"
+    		},
+    		"OSLC-ASSET": {
+    			title:	"OSLC Asset Management Specification",
+    			href:	"http://open-services.net/wiki/asset-management/"
+    		},
+    		"OSLC-RM": {
+    			title:	"Requirements Management and Definition Specification",
+    			href:	"http://open-services.net/wiki/requirements-management/"
+    		}
+		  },
+          
+          // name of the WG
+          wg:           "In Charge Of This Document Working Group",
+          
+          // URI of the public WG page
+          wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-automation/",
+          
+          // name (without the @w3c.org) of the public mailing to which comments are due
+          wgPublicList: "oslc-automation",
+          
+          // URI of the patent status for this WG, for Rec-track documents
+          // !!!! IMPORTANT !!!!
+          // This is important for Rec-track documents, do not copy a patent URI from a random
+          // document unless you know what you're doing. If in doubt ask your friendly neighbourhood
+          // Team Contact.
+          wgPatentURI:  "",
+          // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
+      };
+    </script>
+    <!-- own CSS styles -->
+    <style type="text/css">
+		table {
+		    border-collapse: collapse;
+		    width: 70%;
+		}
+		table, th, td {
+		    border: 1px solid black;
+		}
+		th {
+			background-color: #005a9c;
+    		color: #fff;
+		}
+		tr.alt {
+			background-color: #2bb6f7;
+    		color: #000;
+    	}
+    	p, ul {
+    		width: 70%;
+    	}
+    </style>
+  </head>
+  <body>
+    <section id='abstract'>
+    	
+    	<p style="font-size: large; color: red">WARNING, THIS IS A WORKING DRAFT. SOME LINKS, INFORMATION ETC. MAY BE WRONG!</p>
+    
+      <p>
+        This is the abstract for your specification.
+      </p>
+    </section>
+    
+    <section id='sotd'>
+      <p>
+        You need to have a custom SotD paragraph. Maybe give a succinct description of your spec's
+        status.
+      </p>
+    </section>
+    
+    
+    
+    <section id="introduction">
+      <h2>Introduction</h2>
+		<p>(this section is informative)</p>
+
+		<p>This specification builds on [[!OSLC-CORE]] to define the resources and operations supported by an
+		<acronym title="Open Services for Lifecycle Collaboration">OSLC</acronym> Availability provider. 
+		This specification is closely coupled with [[!OSLC-AUTO]], providing the possibility to modify the state of resources.
+		The Availability Specification is intended to represent the availability of a system's resources across their life cycle with particular focus on high availability. 
+		With a system we mean in general a software system, but it can be used for other types of systems.</p>
+		
+		<p>To be able to describe a system that is (highly) available, it is important to understand the state (the "health") of the system's resources.
+		An implementation of this specification allows a consumer to see what resources belong to a system at all, 
+		the state/ health of them (are they currently available/ online, unavailable/ offline or in a problem state etc.) and how they are organized to ensure high availability.</p>
+
+		<p>The intent of this specification is to define the set of HTTP-based RESTful interfaces in terms of HTTP methods: GET, POST, PUT and DELETE, HTTP response codes, MIME type handling and resource formats. 
+		The capabilities of the interface definitions are driven by key integration scenarios and therefore don't represent a complete setup of operations on resources or resource types. 
+		The resource formats and operations may not match exactly the native models supported by availability service providers but are intended to be compatible with them.</p>
+    </section>
+    
+    
+    
+    <section id="terminology">
+      <h2>Terminology</h2>
+      
+		<p><b>Service Provider</b> - An implementation of the OSLC Availability specification as a server. OSLC Availability clients consume these services.</p>
+		
+		<p><b>Availability Resource</b> - Defines a resource of the (software) system, that is described by the Availability service provider. 
+		Availability Resources are stateful and can change their appearance during their lifetime - for example as result of a process executed externally from this specification.</p>
+		 
+		<p><b>Availability Condition</b> - Defines the condition of an Availability Resource, including its current and desired state.</p>
+		
+		<p><b>Availability Group</b> - Several Availability Resources, grouped under the context of (high) availability. For example a group of redundant services, that can handle a fail-over scenario.</p>
+		
+		<p><b>Redundancy Group</b> - Group of Availability Resources that are redundant to each other. Recommended as a specialization of an Availability Group.</p>
+		
+		<p><b>Redundancy Member</b> - Member of a Redundancy Group. Recommended as a specialization of an Availability Resource.</p>
+    </section>
+    
+    
+    
+	<section id="base_requirements">
+      <h2>Base Requirements</h2>
+      
+      <section>
+		  <h3>Compliance</h3>
+			<p>This specification is based on the [[!OSLC-CORE]]. 
+			OSLC Availability consumers and service providers MUST be compliant with both the core specification and this Availability specification, 
+			and SHOULD follow all the guidelines and recommendations in both these specifications.</p>
+			
+			<p>The following table summarizes the requirements from the OSLC Core Specification as well as some (but not all) additional requirements specific to Availability. 
+			See the full content of the Availability specification for all requirements. 
+			Note that this specification further restricts some of the requirements for OSLC Core Specification as noted in the Origin column of the compliance table. 
+			See further sections in this specification or the OSLC Core Specification to get further details on each of these requirements.</p>
+			
+			<p>Any consumer or service provider behaviours are allowed unless explicitly prohibited by this or dependent specifications; 
+			conditional permissive requirements, especially those qualified with "MAY", are implicitly covered by the preceding clause. 
+			While technically redundant in light of that broad permission, OSLC specifications do still make explicit MAY-qualified statements in cases where the editors believe doing so is likely to add clarity.</p>
+			
+		  <section>
+			  <h4>Requirements on OSLC Consumers</h4>
+		
+				<div>
+					<table>
+					<thead>
+					<tr>
+					  <th><em>Requirement</em></th>
+					  <th><em>Level</em></th>
+					  <th><em>Origin(s)</em></th>
+					  <th><em>Meaning</em></th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr>
+					  <td>Unknown properties and content</td>
+					  <td>MUST</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Unknown_properties_and_content">Core</a></td>
+					  <td>OSLC clients MUST preserve unknown content</td>
+					</tr>
+					<tr class="alt">
+					  <td>Unknown properties and content</td>
+					  <td>SHOULD</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Unknown_properties_and_content">Core</a></td>
+					  <td>OSLC clients SHOULD assume an OSLC service will discard unknown property values.</td>
+					</tr>
+					</tbody>
+					</table>
+				</div>		  
+		  </section>
+		  
+		  <section id="">
+			  <h4>Requirements on OSLC Service Providers</h4>
+			  
+				<div>
+					<table>
+					<thead>
+					<tr>
+					  <th><em>Requirement</em></th>
+					  <th><em>Level</em></th>
+					  <th><em>Origin(s)</em></th>
+					  <th><em>Meaning</em></th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr>
+					  <td>Unknown properties and content</td>
+					  <td>MUST</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Unknown_properties_and_content">Core</a></td>
+					  <td>OSLC service providers MUST return an error code if recognized content is invalid.</td>
+					</tr>
+					<tr class="alt">
+					  <td>Unknown properties and content</td>
+					  <td>SHOULD</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Unknown_properties_and_content">Core</a></td>
+					  <td>OSLC service providers SHOULD NOT return an error code for unrecognized content.</td>
+					</tr>
+					<tr>
+					  <td>Unknown properties and content</td>
+					  <td>MAY</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Unknown_properties_and_content">Core</a></td>
+					  <td>OSLC service providers MAY ignore unknown content</td>
+					</tr>
+					<tr class="alt">
+					  <td>Resource Operations</td>
+					  <td>MUST</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Operations">Core</a></td>
+					  <td>OSLC service providers MUST support resource operations via standard HTTP operations</td>
+					</tr>
+					<tr>
+					  <td>Resource Paging</td>
+					  <td>MAY</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Paging">Core</a></td>
+					  <td>OSLC services MAY provide paging for resources</td>
+					</tr>
+					<tr class="alt">
+					  <td>Partial Resource Representations</td>
+					  <td>SHOULD</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Selective_Property_Values">Core</a></td>
+					  <td>OSLC service providers SHOULD support HTTP GET requests for retrieval of a subset of a resource&#8217;s properties via the oslc.properties URL parameter</td>
+					</tr>
+					<tr>
+					  <td>Partial Resource Representations</td>
+					  <td>MAY</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Selective_Property_Values">Core</a></td>
+					  <td>OSLC service providers MAY support HTTP PUT requests for updating a subset of a resource&#8217;s properties via the oslc.properties URL parameter</td>
+					</tr>
+					<tr class="alt">
+					  <td>Service Provider Resources</td>
+					  <td>MAY</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">Core</a></td>
+					  <td>OSLC service providers MAY provide a Service Provider Catalog resource</td>
+					</tr>
+					<tr>
+					  <td>Service Provider Resources</td>
+					  <td>MUST</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">Core</a></td>
+					  <td>OSLC service providers MUST provide a Service Provider resource</td>
+					</tr>
+					<tr class="alt">
+					  <td>Creation Factories</td>
+					  <td>MAY</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Creation_Factories">Core</a></td>
+					  <td>OSLC service providers MAY provide creation factories to enable resource creation via HTTP POST</td>
+					</tr>
+					<tr>
+					  <td>Query Capabilities</td>
+					  <td>SHOULD <sup>1</sup></td>
+					  <td><a href="#Compliance">Automation</a>, <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Query_Capabilities">Core</a></td>
+					  <td>OSLC service providers SHOULD provide query capabilities to enable clients to query for resources</td>
+					</tr>
+					<tr class="alt">
+					  <td>Query Syntax</td>
+					  <td>MUST <sup>2</sup></td>
+					  <td><a href="#Compliance">Automation</a>, <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Query_Syntax">Core</a></td>
+					  <td>If a service provider supports a OSLC query capabilities, the query capabilities MUST support the OSLC Core Query Syntax</td>
+					</tr>
+					<tr>
+					  <td>Query Syntax</td>
+					  <td>MAY</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Query_Syntax">Core</a></td>
+					  <td>OSLC query capabilities MAY support other query syntax</td>
+					</tr>
+					<tr class="alt">
+					  <td>Delegated UI Dialogs</td>
+					  <td>SHOULD</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Delegated_User_Interface_Dialogs">Core</a></td>
+					  <td>OSLC service providers SHOULD allow clients to discover, via their service provider resources, any Delegated UI Dialogs they offer.</td>
+					</tr>
+					<tr>
+					  <td>Delegated UI Dialogs</td>
+					  <td>SHOULD</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Delegated_User_Interface_Dialogs">Core</a></td>
+					  <td>OSLC service providers SHOULD offer delegated UI dialogs for resource creation</td>
+					</tr>
+					<tr class="alt">
+					  <td>Delegated UI Dialogs</td>
+					  <td>SHOULD</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Delegated_User_Interface_Dialogs">Core</a></td>
+					  <td>OSLC service providers SHOULD offer delegated UI dialogs for resource selection</td>
+					</tr>
+					<tr>
+					  <td>UI Preview</td>
+					  <td>SHOULD</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#User_Interface_Previews">Core</a></td>
+					  <td>OSLC Services SHOULD offer UI previews for resources that may be referenced by other resources</td>
+					</tr>
+					<tr class="alt">
+					  <td>HTTP Basic Authentication</td>
+					  <td>MAY</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#HTTP_Basic_Authentication">Core</a></td>
+					  <td>OSLC Services MAY support Basic Auth</td>
+					</tr>
+					<tr>
+					  <td>HTTP Basic Authentication</td>
+					  <td>SHOULD</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#HTTP_Basic_Authentication">Core</a></td>
+					  <td>OSLC Services SHOULD support Basic Auth only over HTTPS</td>
+					</tr>
+					<tr class="alt">
+					  <td>OAuth Authentication</td>
+					  <td>MAY</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#OAuth_Authentication">Core</a></td>
+					  <td>OSLC service providers MAY support OAuth</td>
+					</tr>
+					<tr>
+					  <td>OAuth Authentication</td>
+					  <td>SHOULD</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#OAuth_Authentication">Core</a></td>
+					  <td>OSLC service providers that support OAuth SHOULD allow clients to discover the required OAuth URLs via their service provider resource</td>
+					</tr>
+					<tr class="alt">
+					  <td>Error Responses</td>
+					  <td>MAY</td>
+					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Error_Responses">Core</a></td>
+					  <td>OSLC service providers MAY provide error responses using Core-defined error formats</td>
+					</tr>
+					<tr>
+					  <td>RDF/XML Representations</td>
+					  <td>MUST<sup>3</sup></td>
+					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">Core</a></td>
+					  <td>OSLC service providers MUST offer an RDF/XML representation for HTTP GET responses</td>
+					</tr>
+					<tr class="alt">
+					  <td>RDF/XML Representations</td>
+					  <td>MUST<sup>3</sup></td>
+					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">Core</a></td>
+					  <td>OSLC service providers MUST accept RDF/XML representations on PUT requests.</td>
+					</tr>
+					<tr>
+					  <td>RDF/XML Representations</td>
+					  <td>MUST<sup>3</sup></td>
+					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">Core</a></td>
+					  <td>RDF/XML representations on POST requests whose semantic intent is to create a new resource instance.</td>
+					</tr>
+					<tr class="alt">
+					  <td>XML Representations</td>
+					  <td>MAY<sup>3</sup></td>
+					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_xml">Core</a></td>
+					  <td>OSLC service providers MAY provide a XML representation for HTTP GET, POST and PUT requests that conform to the Core Guidelines for XML.</td>
+					</tr>
+					<tr>
+					  <td>JSON Representations</td>
+					  <td>MAY<sup>3</sup></td>
+					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_JSON">Core</a></td>
+					  <td>OSLC service providers MAY provide JSON representations for HTTP GET, POST and PUT requests that conform to the Core Guidelines for JSON</td>
+					</tr>
+					<tr class="alt">
+					  <td>HTML Representations</td>
+					  <td>SHOULD<sup>3</sup></td>
+					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#OSLC_Defined_Resource_Representa">Core</a></td>
+					  <td>OSLC service providers SHOULD provide HTML representations for HTTP GET requests</td>
+					</tr>
+					</tbody>
+					</table>
+				</div>
+				
+				<p>
+					<sup>1</sup>[[!OSLC-CORE]] indicates service providers MAY provide Query Capabilities. This specification for OSLC Availability makes Query Capability support a SHOULD requirement.<br />
+					<sup>2</sup>[[!OSLC-CORE]] indicates service providers MAY support the OSLC Query Syntax. This specification for OSLC Availability makes OSLC Query Syntax support a MUST requirement for service providers providing query capabilities.<br />
+					<sup>3</sup>Support for all HTTP methods for all availability resources is not required. See the <a href="#Availability_Service_Provider_HTTP">HTTP Method support table</a> for details.
+				</p>		  
+		  </section>
+		  
+	  </section>
+	
+	  <section>
+	  	<h3>Specification Versioning</h3>
+	  	
+	  	<p>See [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Specification_Versioning">Versioning section</a>.</p>
+	  	
+	  </section>
+	  
+	  <section>
+	  	<h3>Namespaces</h3>
+	  	
+	  	<section>
+	  		<h4>Defined</h4>
+	  		
+	  		<p>OSLC Availability defines the namespace shown in the table below. 
+	  		This namespace URI and prefix are used to designate the resources and their properties defined in this specification.</p>
+	  		
+	  		<p>Use of the suggested prefix is RECOMMENDED, because doing so aids debugging and other situations where humans read the data.</p>
+	  		
+	  		<div>
+				<table>
+					<thead>
+					<tr>
+					  <th><em>Suggested namespace prefix</em></th>
+					  <th><em>Namespace URI</em></th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr>
+					  <td>oslc-availability</td>
+					  <td>http://open-services.net/ns/availability#</td>
+					</tr>
+					</tbody>
+				</table>	  		
+	  		</div>
+	  		
+	  	</section>
+	  	
+	  	<section>
+	  		<h4>Re-used from other specifications</h4>
+	  		
+	  		<p>In addition to the namespace URIs and namespace prefixes defined in [[!OSLC-CORE]], 
+	  		OSLC Availability also re-uses vocabulary terms from other namespaces. 
+	  		The namespace prefixes in the table below are used in this specification, 
+	  		and match the recommendations made by the specification that defines each.</p>
+	  		
+	  		<div>
+				<table>
+					<thead>
+					<tr>
+					  <th><em>Namespace prefix used</em></th>
+					  <th><em>Namespace URI</em></th>
+					  <th><em>Usage</em></th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr>
+					  <td>crtv</td>
+					  <td>http://open-services.net/ns/crtv#</td>
+					  <td>Vocabulary is expected to be commonly used by Availability providers, but is not required. 
+					  Defined in the [[!OSLC-RECONCIL]] domain.</td>
+					</tr>
+					<tr class="alt">
+					  <td>oslc_asset</td>
+					  <td>http://open-services.net/ns/asset#</td>
+					  <td>Vocabulary is expected to be commonly used by Availability providers, but is not required. 
+					  Defined in the [[!OSLC-ASSET]] domain.</td>
+					</tr>
+					<tr>
+					  <td>oslc_auto</td>
+					  <td>http://open-services.net/ns/auto#</td>
+					  <td>Vocabulary is expected to be commonly used by Availability providers, but is not required. 
+					  Defined in the [[!OSLC-AUTO]] domain.</td>
+					</tr>
+					<tr class="alt">
+					  <td>oslc_rm</td>
+					  <td>http://open-services.net/ns/rm#</td>
+					  <td>Vocabulary is expected to be commonly used by Availability providers, but is not required. 
+					  Defined in the [[!OSLC-RM]] domain.</td>
+					</tr>															
+					</tbody>
+				</table>	  		
+	  		</div>
+	  		
+	  	</section>	  	
+	  	
+	  </section>
+	  
+	  <section>
+	  	<h3>Resource Formats</h3>
+	  	
+	  	<p>In addition to the requirements for <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#OSLC_Defined_Resource_Representa">OSLC Defined Resource Representations</a>, 
+	  	this section outlines further refinements and restrictions.</p>
+	  	
+	  	<p>See <a href="#http_method_support">HTTP Method support table</a> for further clarification on support for HTTP methods and media types for each OSLC Availability resource.</p>
+	  	
+	  </section>	  	  
+
+    </section>
+    
+    
+    
+    <section id="http_method_support">
+    	<h2>Availability Service Provider HTTP method support</h2>
+    	
+    	<p>Support for all HTTP methods in the <a href="#compliance">compliance table</a> 
+    	is not required for all Availability resources. The following table summarizes the requirements for each resource type, HTTP method and for each media type.</p>
+    	
+    	<p>For HTTP GET requests on all OSLC Availability and OSLC Core defined resource types,
+    	<ul>
+    		<li>Availability Providers MUST provide RDF/XML representations. The RDF/XML representation SHOULD follow the guidelines outlined in 
+    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">OSLC Core Representations Guidance for RDF/XML</a>.</li>
+    		<li>Availability Providers MAY provide XML and JSON representations. If provided, the XML and JSON representations SHOULD follow the guidelines outlined in 
+    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+    		<li>Availability Consumers requesting RDF/XML SHOULD be prepared for any valid RDF/XML document. Availability Consumers requesting XML SHOULD be prepared for representations that 
+    		follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+    		<li>Availability Providers SHOULD support an [X]HTML representation and a user interface (UI) preview as defined by <a href="http://open-services.net/bin/view/Main/OslcCoreUiPreview">UI Preview Guidance</a>.</li>
+    	</ul>
+    	</p>
+    	
+    	<p>For HTTP PUT/POST request formats for Availability resources,
+    	<ul>
+    		<li>Availability Providers MUST accept RDF/XML representations and MAY accept XML representations. 
+    		Availability Providers accepting RDF/XML SHOULD be prepared for any valid RDF/XML document. 
+    		If XML is accepted, Availability Providers SHOULD be prepared for representations that follow the guidelines outlined in 
+    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+    		<li>Availability Providers MAY accept XML and JSON representations. Availability Providers accepting XML or JSON SHOULD 
+    		be prepared for representations that follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+    	</ul>
+    	</p>
+    	
+    	<p>For HTTP GET response formats for Query requests,
+    	<ul>
+			<li>Availability Providers MUST provide RDF/XML and MAY provide JSON, XML, and Atom Syndication Format XML.</li>
+		</ul>
+    	</p>
+
+    	<p>When Availability Consumers request:
+    	<ul>
+			<li>application/rdf+xml Availability Providers MUST respond with RDF/XML representation without restrictions.</li>
+			<li>application/xml Availability Providers SHOULD respond with OSLC-defined abbreviated XML representation as defined in 
+			the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+			<li>application/atom+xml Availability Providers SHOULD respond with Atom Syndication Format XML representation as defined in 
+			the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+			<li>If supported, the Atom Syndication Format XML representation SHOULD use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
+		</ul>
+    	</p>
+    	
+    </section>
+    
+    
+    
+    
+    <section class='appendix'>
+      <h2>Acknowledgements</h2>
+      <p>
+        Many thanks to Robin Berjon for making our lives so much easier with his cool tool.
+      </p>
+    </section>
+  </body>
+</html>
