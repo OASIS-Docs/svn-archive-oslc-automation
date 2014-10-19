@@ -75,7 +75,7 @@
     			href:	"http://open-services.net/wiki/requirements-management/"
     		},
     		"OSLC-ACTION": {
-    			title:	"OSLC Actions Specification"
+    			title:	"OSLC Actions Specification",
     			href:	"open-services.net/wiki/core/Actions-2.0/"
     		},
     		"DUBLIN-CORE": {
@@ -111,6 +111,10 @@
     	}
     	p, ul {
     		width: 80%;
+    	}
+    	/* span class for representing OSLC resources in a teletype like font */
+    	span.resource {
+    		font-family: 'Lucida Console', monospace;
     	}
     	/* tables can use in general only 80% of the available space,
     	 	have a thin white border, a blue header color
@@ -544,45 +548,48 @@
 	  	
 	  	<p>See <a href="#http_method_support">HTTP Method support table</a> for further clarification on support for HTTP methods and media types for each OSLC Availability resource.</p>
 	  	
-   		<p>For HTTP GET requests on all OSLC Availability and OSLC Core defined resource types,
-    	<ul>
-    		<li>Availability Providers MUST provide RDF/XML representations. The RDF/XML representation SHOULD follow the guidelines outlined in 
-    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">OSLC Core Representations Guidance for RDF/XML</a>.</li>
-    		<li>Availability Providers MAY provide XML and JSON representations. If provided, the XML and JSON representations SHOULD follow the guidelines outlined in 
-    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-    		<li>Availability Consumers requesting RDF/XML SHOULD be prepared for any valid RDF/XML document. Availability Consumers requesting XML SHOULD be prepared for representations that 
-    		follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-    		<li>Availability Providers SHOULD support an [X]HTML representation and a user interface (UI) preview as defined by <a href="http://open-services.net/bin/view/Main/OslcCoreUiPreview">UI Preview Guidance</a>.</li>
-    	</ul>
-    	</p>
+   		<div>For HTTP GET requests on all OSLC Availability and OSLC Core defined resource types,
+	    	<ul>
+	    		<li>Availability Providers MUST provide RDF/XML representations. The RDF/XML representation SHOULD follow the guidelines outlined in 
+	    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">OSLC Core Representations Guidance for RDF/XML</a>.</li>
+	    		<li>Availability Providers MAY provide XML and JSON representations. If provided, the XML and JSON representations SHOULD follow the guidelines outlined in 
+	    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+	    		<li>Availability Consumers requesting RDF/XML SHOULD be prepared for any valid RDF/XML document. Availability Consumers requesting XML SHOULD be prepared for representations that 
+	    		follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+	    		<li>Availability Providers SHOULD support an [X]HTML representation and a user interface (UI) preview as defined by <a href="http://open-services.net/bin/view/Main/OslcCoreUiPreview">UI Preview Guidance</a>.</li>
+	    	</ul>
+    	</div>
     	
-    	<p>For HTTP PUT/POST request formats for Availability resources,
-    	<ul>
-    		<li>Availability Providers MUST accept RDF/XML representations and MAY accept XML representations. 
-    		Availability Providers accepting RDF/XML SHOULD be prepared for any valid RDF/XML document. 
-    		If XML is accepted, Availability Providers SHOULD be prepared for representations that follow the guidelines outlined in 
-    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-    		<li>Availability Providers MAY accept XML and JSON representations. Availability Providers accepting XML or JSON SHOULD 
-    		be prepared for representations that follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-    	</ul>
-    	</p>
+    	<div>
+    		For HTTP PUT/POST request formats for Availability resources,
+	    	<ul>
+	    		<li>Availability Providers MUST accept RDF/XML representations and MAY accept XML representations. 
+	    		Availability Providers accepting RDF/XML SHOULD be prepared for any valid RDF/XML document. 
+	    		If XML is accepted, Availability Providers SHOULD be prepared for representations that follow the guidelines outlined in 
+	    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+	    		<li>Availability Providers MAY accept XML and JSON representations. Availability Providers accepting XML or JSON SHOULD 
+	    		be prepared for representations that follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+	    	</ul>
+    	</div>
     	
-    	<p>For HTTP GET response formats for Query requests,
-    	<ul>
-			<li>Availability Providers MUST provide RDF/XML and MAY provide JSON, XML, and Atom Syndication Format XML.</li>
-		</ul>
-    	</p>
+    	<div>
+    		For HTTP GET response formats for Query requests,
+	    	<ul>
+				<li>Availability Providers MUST provide RDF/XML and MAY provide JSON, XML, and Atom Syndication Format XML.</li>
+			</ul>
+    	</div>
 
-    	<p>When Availability Consumers request:
-    	<ul>
-			<li>application/rdf+xml Availability Providers MUST respond with RDF/XML representation without restrictions.</li>
-			<li>application/xml Availability Providers SHOULD respond with OSLC-defined abbreviated XML representation as defined in 
-			the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-			<li>application/atom+xml Availability Providers SHOULD respond with Atom Syndication Format XML representation as defined in 
-			the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-			<li>If supported, the Atom Syndication Format XML representation SHOULD use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
-		</ul>
-    	</p>	  	
+    	<div>
+    		When Availability Consumers request:
+	    	<ul>
+				<li>application/rdf+xml Availability Providers MUST respond with RDF/XML representation without restrictions.</li>
+				<li>application/xml Availability Providers SHOULD respond with OSLC-defined abbreviated XML representation as defined in 
+				the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+				<li>application/atom+xml Availability Providers SHOULD respond with Atom Syndication Format XML representation as defined in 
+				the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+				<li>If supported, the Atom Syndication Format XML representation SHOULD use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
+			</ul>
+    	</div>	  	
 	  	
 	  </section>
 	  
@@ -1517,28 +1524,280 @@
 				
 			</section>
 			
+			<section>
+				<h4>Profile: Create an Automation Request</h4>
+				
+				<p>As described in [[!OSLC-ACTION]], section <a href="http://open-services.net/wiki/core/Actions-2.0/#profile_automation_request">Specification profile definitions</a> 
+				and in [[!OSLC-AUTO]].</p>
+				
+				<p>Service providers with an oslc:usage of http://open-services.net/ns/availability#Automated MUST support this profile.
+				The action's binding SHOULD specify oslc:usage = oslc:default in this case.</p>
+				
+				<section>
+					<h5>Changing a group membership</h5>
+					<p>A client can change the membership of a resource to a group in the context of Availability by creating an 
+					<span class="resource">oslc_auto:AutomationRequest</span> to execute an <span class="resource">oslc_auto:AutomationPlan</span>, that is 
+					responsible for handle all necessary steps in an automated environment.</p>
+					
+					<p>An <span class="resource"><a href="#AvailabilityGroup">oslc-availability:AvailabilityGroup</a></span> list all executable membership operations as 
+					<span class="resource"><a href="#MembershipAction">oslc-availability:MembershipActions</a></span> through its <span class="resource">oslc:Action</span> property. 
+					The Membership Action's <span class="resource">oslc-availability:membershipOperation</span> property tells the client what operation will be performed by this action.</p>
+					
+					<p>The Action bindings http:body of the desired membership operation contains the <span class="resource">oslc_auto:AutomationRequest</span>, 
+					the client needs to create to perform this operation. 
+					The group, for which this operation is performed, is identified by the Availability Group, 
+					from which the client has fetched this Membership Action. 
+					The Availability Resource, that will be added or removed, must be identified by the client within the 
+					<span class="resource">oslc_auto:AutomationRequest</span> as <span class="resource">oslc_auto:inputParameter</span>, 
+					an <span class="resource">oslc_auto:ParameterInstance</span> with <span class="resource">oslc:name</span> 
+					of value <span class="resource"><a href="#AvailabilityResource">oslc-availability:AvailabilityResource</a></span>.</p>
+					
+					<p>The client can verify that the operation was successful by consulting the <span class="resource">oslc_auto:AutomationResult</span> object, 
+					that is the result of its Automation Request. (See [[!OSLC-AUTO]] for further details.)</p>
+				</section>
+				
+				<section>
+					<h5>Changing a resource's condition</h5>
+					<p>A client can change the condition of a resource in the context of Availability by 
+					creating an <span class="resource">oslc_auto:AutomationRequest</span> to execute an <span class="resource">oslc_auto:AutomationPlan</span>, 
+					that is responsible for handle all necessary steps in an automated environment.</p>
+					
+					<p>An <span class="resource"><a href="#AvailabilityResource">oslc-availability:AvailabilityResource</a></span> lists all possible condition changes, 
+					that can be performed on this resource as <span class="resource"><a href="#ConditionAction">oslc-availability:ConditionActions</a></span> 
+					through its <span class="resource">oslc:Action</span> property. 
+					The Condition Action's <span class="resource">oslc-availability:desiredState</span> property tells the client what condition change will be performed by this action.</p>
+					
+					<p>The Action bindings <span class="resource">http:body</span> of the desired action contains the <span class="resource">oslc_auto:AutomationRequest</span>, 
+					the client needs to create to perform this condition change. 
+					The desired state and the Availability Resource's URI are already set as <span class="resource">oslc_auto:inputParameters</span> in this Automation Request.</p>
+					
+					<p>The client can verify that the operation was successful by consulting the <span class="resource">oslc_auto:AutomationResult</span> object, 
+					that is the result of its Automation Request. (See [[!OSLC-AUTO]] for further details.)</p>
+				</section>
+				
+			</section>
+					
 		</section>	
 		
     </section>   
     
     
     
+    <section id="availability_service_provider_capabilities">
+    	<h2>Availability Service Provider Capabilities</h2>
+    	
+    	<section>
+    		<h3>Availability Provider Sub-Domains</h3>
+    		
+    		<p>An instance of an OSLC Availability service provider might provide services for one or more particular 
+    		Availability sub-domains (e.g. automated resources). Availability service providers MAY declare sub-domain information 
+    		in the Service Provider document by specifying a sub-domain value in the <span class="resource">oslc:usage</span> attribute on 
+    		the <span class="resource">oslc:Service</span> resource in the Service Provider document. (See [[!OSLC-CORE]]<a href="http://open-services.net/ns/core#Service">Service</a> for more details.)</p>
+    		
+    		<div>
+    			Valid sub-domain values are:
+    			<ul>
+    				<li><b><span class="resource">http://open-services.net/ns/availability#Automated</span></b>: 
+    					Indicates that the Availability Resources, including their Availability Conditions, 
+    					are controlled by automation software: As a result, clients SHOULD not be able to manually manage Availability Group membership 
+    					or interfere with the condition of these resources. Instead they SHOULD use the provided automation mechanisms.
+						For a client to be able to do so, such a service provider SHOULD also implement the OSLC Automation Specification 
+						and provide <span class="resource">oslc_auto:AutomationPlans</span> and <span class="resource">oslc_auto:AutomationRequests</span> for handling its Availability Resources.
+						Service providers, implementing this Sub-Domain, MUST support the Create an Automation Request Action Profile.</li>
+    			</ul>
+    		</div>
+    		
+    		<p>An Availability service provider which is a general-purpose availability provider, or a provider not wanting to provide a sub-domain 
+    		should provide an <span class="resource">oslc:usage</span> value of 
+    		<span class="resource"><a href="http://open-services.net/ns/core#default">http://open-services.net/ns/core#default</a></span>. 
+    		If no <span class="resource">oslc:usage</span> attribute indicating a sub-domain is present, the default is assumed to be 
+    		<span class="resource"><a href="http://open-services.net/ns/core#default">http://open-services.net/ns/core#default</a></span>.
+			Such service providers MUST support the POST RDF described by a OSLC Resource Shape to the Action resource Action Profile, to allow a manual update of resources.</p>
+    	</section>
+    	
+    	<section>
+    		<h3>Resource Shapes</h3>
+    		
+    		<p>OSLC Availability service providers MAY support <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#oslc_ResourceShape_Resource">Resource Shapes</a>
+    		as defined in [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA">Appendix A</a>.</p>
+    	</section>
+    	
+    	<section>
+    		<h3>Service Provider Resource</h3>
+    		
+    		<p>OSLC Availability service providers MUST provide a 
+    		<a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">Service Provider Resource</a> that can be retrieved at an implementation dependent URI.</p>
+    		
+    		<p>OSLC Availability service providers MAY provide a <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Catalog_Resources">Service Provider Catalog Resource</a> 
+    		that can be retrieved at an implementation dependent URI.</p>
+    		
+    		<p>It is RECOMMENDED that OSLC Availability service providers provide a <span class="resource">oslc:serviceProvider</span> property for 
+    		their defined resources that will be the URI to a <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">Service Provider Resource</a>.</p>
+    	</section>
+    	
+    	<section>
+    		<h3>Creation Factories</h3>
+    		
+    		<p>If an OSLC Availability service provider supports the creation of resources, there MUST be at least one <span class="resource">oslc:creationFactory</span> entry in the Services definition.</p>
+    		
+    		<p>See <a href="#http_method_support">HTTP Method support table</a> for further clarification on support for HTTP methods and media types for each OSLC Availability resource.</p>
+    	</section>
+    	
+    	<section>
+    		<h3>Query Capabilities</h3>
+    		
+    		<p>OSLC Availability service providers SHOULD have at least one <span class="resource">oslc:queryCapability</span> entry in the its Services definition 
+    		that allows a client to query AvailabilityResources.</p>
+    		
+    		<div>
+    			The Query Capability MUST support these OSLC query parameters and MAY support others:
+    			<ul>
+    				<li><span class="resource">oslc:where</span></li>
+    				<li><span class="resource">oslc:select</span></li>
+    			</ul>
+    		</div>
+    		
+    		<p>If shape information is NOT present with the Query Capability, 
+    		service providers SHOULD use the default properties defined 
+    		in [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Specifying_the_shape_of_a_query">RDF/XML Examples</a> to contain the result.</p>
+    		
+    		<section>
+    			<h4>Selective Property Values</h4>
+    			<p>OSLC Availability providers SHOULD support the <span class="resource">oslc.properties</span> syntax for selective property value retrieval when a resource is accessible via its resource URI.</p>
+    		</section>
+    		
+    	</section>
+    	
+    	<section>
+    		<h3>Delegated UIs</h3>
+    		
+    		<p>OSLC Availability service providers support the selection and creation of Availability resources as defined by 
+    		<a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Delegated_User_Interface_Dialogs">Delegated UIs</a> in [[!OSLC-CORE]].</p>
+    		
+    		<p>The service providers supports requirements for delegated UIs is as follows:</p>
+    		
+    		<div>
+    			<table>
+    				<thead>
+	    				<tr>
+	    					<th>Availability Resource</th>
+	    					<th>Selection</th>
+	    					<th>Creation</th>
+	    				</tr>
+    				</thead>
+    				<tbody>
+	    				<tr>
+	    					<td><a href="#AvailabilityResource">AvailabilityResource</a></td>
+	    					<td>SHOULD</td>
+	    					<td>MAY</td>
+	    				</tr>
+	    				<tr>
+	    					<td><a href="#AvailabilityCondition">AvailabilityCondition</a><sup><a href="#fn_1">[1]</a></sup></td>
+	    					<td>SHOULD</td>
+	    					<td>MAY</td>
+	    				</tr>
+	    				<tr>
+	    					<td><a href="#AvailabilityGroup">AvailabilityGroup</a></td>
+	    					<td>SHOULD</td>
+	    					<td>MAY</td>
+	    				</tr>
+	    				<tr>
+	    					<td><a href="#RedundancyGroup">RedundancyGroup</a></td>
+	    					<td>SHOULD</td>
+	    					<td>MAY</td>
+	    				</tr>
+	    				<tr>
+	    					<td><a href="#RedundancyMember">RedundancyMember</a></td>
+	    					<td>SHOULD</td>
+	    					<td>MAY</td>
+	    				</tr>	    				
+    				</tbody>
+    			</table>    			
+    		</div>
+    		
+    		<p>
+    			<sup id="fn_1">1. If applicable.</sup>
+    		</p>
+    		
+    	</section>
+    	
+    	<section>
+    		<h3>Properties</h3>
+    		
+    		<p>OSLC Availability service providers can identify several properties (like the current state of an Availability Resource or the redundancy role of a member in an Redundancy Group) 
+    		using references to property values in the OSLC Availability vocabulary or to property values that are not in the Availability vocabulary 
+    		(i.e. in the service provider’s own vocabulary). It is expected that these property values will be URI references to property values, 
+    		but inline resources defining these property values are also valid. Availability service providers MUST use at least one of the property 
+    		values defined in the OSLC Availability vocabulary in addition to any property values not in the Availability vocabulary.</p>
+    		
+    		<section>
+    			<h4>State Properties</h4>
+    			
+    			<div>
+    				Property values for <b><span class="resource">oslc-availability:consistentState</span></b> are:
+    				
+    				<ul>
+    					<li><span class="resource">http://open-services.net/ns/availability#Consistent</span> - used to indicate an availability resource's state is consistent.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#NotConsistent</span> - used to indicate an availability resource's state is not consistent.</li>
+    				</ul>
+    			</div>
+    			
+    			<div>
+    				Property values for <b><span class="resource">oslc-availability:currentState</span></b> are:
+    				
+    				<ul>
+    					<li><span class="resource">http://open-services.net/ns/availability#Unknown</span> - used to indicate that the availability resource's current state is unknown.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#Unavailable</span> - used to indicate that the availability resource is not available.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#Available</span> - used to indicate that the availability resource is available.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#InMaintenance</span> - used to indicate that the availability resource is not available due to maintenance.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#Degraded</span> - used to indicate that the availability resource is available but has a minor problem, probably making it not working as expected. Operator intervention may be required.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#Problem</span> - used to indicate that the availability resource is available but has a serious problem, probably making it unusable. Operator intervention is required.</li>
+    				</ul>
+    			</div> 
+    			 			
+    			<div>
+    				Property values for <b><span class="resource">oslc-availability:desiredState</span></b> are:
+    				
+    				<ul>
+    					<li><span class="resource">http://open-services.net/ns/availability#Unavailable</span> - used to indicate that the availability resource SHOULD be not available, means its oslc-availability:currentState SHOULD transform into http://open-services.net/ns/availability#Unavailable.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#Available</span> - used to indicate that the availability resource SHOULD be available, means its oslc-availability:currentState SHOULD transform into http://open-services.net/ns/availability#Available.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#InMaintenance</span> - used to indicate that the availability resource SHOULD be not available for maintenance purpose, means its oslc-availability:currentState SHOULD transform into http://open-services.net/ns/availability#InMaintenance.</li>
+    				</ul>
+    			</div> 
+    		</section>
+    		
+    		<section>
+    			<h4>Redundancy properties</h4>
+    			
+    			<div>
+    				Property values for <b><span class="resource">oslc-availability:redundancyRole</span></b> are:
+    				
+    				<ul>
+    					<li><span class="resource">http://open-services.net/ns/availability#Primary</span> - used to indicate that a RedundancyMember is the primary (master) resource of a Redundancy Group.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#Secondary</span> - used to indicate that a RedundancyMember is a secondary (slave) resource of a Redundancy Group.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#p2p</span> - used to indicate that a Redundancy Member is a resource of a peer-to-peer network (grouped by a Redundancy Group).</li>
+    				</ul>
+    			</div>
+    		</section>
+    		
+    		<section>
+    			<h4>Membership properties</h4>
+    			
+    			<div>
+    				Property values for <b><span class="resource">oslc-availability:membershipOperation</span></b> are:
+    				
+    				<ul>
+    					<li><span class="resource">http://open-services.net/ns/availability#Add</span> - used to indicate that a new member is added to a group.</li>
+    					<li><span class="resource">http://open-services.net/ns/availability#Remove</span>- used to indicate that an existing member is removed from a group.</li>
+    				</ul>
+    			</div>
+    		</section>    		    		
+    		
+    	</section>
+
+    </section>
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+        
     
     <section id="http_method_support">
     	<h2>Availability Service Provider HTTP method support</h2>
