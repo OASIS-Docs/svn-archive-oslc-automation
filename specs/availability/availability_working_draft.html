@@ -148,6 +148,12 @@
  			padding-left: 10ex;
  			background-color: CornflowerBlue;
 		}
+		/* special style for HTTP method support */ 
+		div.http_method_support table td[colspan="7"] {
+			font-style: italic;
+ 			padding-left: 10ex;
+ 			background-color: CornflowerBlue;
+		}
     </style>
   </head>
   <body>
@@ -1805,16 +1811,475 @@
     	<p>Support for all HTTP methods in the <a href="#compliance">compliance table</a> 
     	is not required for all Availability resources. The following table summarizes the requirements for each resource type, HTTP method and for each media type.</p>
     	
+    	<div class="http_method_support">
+    		<table>
+    			<thead>
+	    			<tr>
+	    				<th>Resource</th>
+	    				<th>RDF/XML</th>
+	    				<th>XML</th>
+	    				<th>JSON</th>
+	    				<th>OSLC (Compact)</th>
+	    				<th>HTML</th>
+	    				<th>Unspecified</th>
+	    			</tr>
+    			</thead>
+    			<tbody>
+    				<tr><td colspan="7"><a href="#AvailabilityResource">AvailabilityResource</a></td></tr>
+    				<tr>
+    					<td>GET</td>
+    					<td>MUST</td>
+    					<td>MAY</td>
+    					<td>SHOULD</td>
+    					<td>SHOULD</td>
+    					<td>SHOULD</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>PUT</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>POST</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>DELETE</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>MAY</td>
+    				</tr> 
+    				
+    				<tr><td colspan="7"><a href="#AvailabilityCondition">AvailabilityCondition</a></td></tr>
+    				<tr>
+    					<td>GET</td>
+    					<td>MUST</td>
+    					<td>MAY</td>
+    					<td>SHOULD</td>
+    					<td>SHOULD</td>
+    					<td>SHOULD</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>PUT</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>POST</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>DELETE</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>MAY</td>
+    				</tr>
+
+    				<tr><td colspan="7"><a href="#AvailabilityGroup">AvailabilityGroup</a></td></tr>
+    				<tr>
+    					<td>GET</td>
+    					<td>MUST</td>
+    					<td>MAY</td>
+    					<td>SHOULD</td>
+    					<td>SHOULD</td>
+    					<td>SHOULD</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>PUT</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>POST</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>DELETE</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>MAY</td>
+    				</tr> 
+    				
+    				<tr><td colspan="7"><a href="#RedundancyMember">RedundancyMember</a></td></tr>
+    				<tr>
+    					<td>GET</td>
+    					<td>MUST</td>
+    					<td>MAY</td>
+    					<td>SHOULD</td>
+    					<td>SHOULD</td>
+    					<td>SHOULD</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>PUT</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>POST</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>DELETE</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>MAY</td>
+    				</tr> 
+    				
+    				<tr><td colspan="7"><a href="#RedundancyGroup">RedundancyGroup</a></td></tr>
+    				<tr>
+    					<td>GET</td>
+    					<td>MUST</td>
+    					<td>MAY</td>
+    					<td>SHOULD</td>
+    					<td>SHOULD</td>
+    					<td>SHOULD</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>PUT</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>POST</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>MAY</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    				</tr>
+    				<tr>
+    					<td>DELETE</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>N/A</td>
+    					<td>MAY</td>
+    				</tr>     				    				    								  				   				
+    			</tbody>
+    		</table>
+    	</div>   	
+    	
+    	<p>OSLC Availability service providers SHOULD support deletion of any resources for which it allows creation.</p>
+    	
     </section>
     
     
     
+    <section>
+    	<h2>Availability Specification Guidance</h2>
+    	
+    	<p>This section is informative.</p>
+    	
+    	<section id="querying_and_identifying_availability">
+    		<h3>Querying and identifying Availability Resources and Availability Groups</h3>
+    		
+    		<p>Clients can retrieve <span class="resource">oslc-availability:AvailabilityResources</span> 
+    		and <span class="resource">oslc-availability:AvailabilityGroups</span> (including their sub-types) by using an Availability Service Provider's Query Capabilities, 
+    		as described by [[!OSLC-CORE]].</p>
+    		
+    		<p>An Availability Resource's <span class="resource">dcterms:identifier</span> properties must be unique within the scope of the service provider, 
+    		as should be their <span class="resource">dcterms:title</span> properties. Therefore these properties can be used by clients to identify and query 
+    		for specific Availability Resources. (Also see [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecQuery">Query Syntax</a>.)</p>
+    		
+    		<p>If a client is only interested in Availability Groups or even only in Redundancy Groups or Redundancy Members, 
+    		it can query for them using the <span class="resource">rdf:type</span> field in the query parameters.</p>
+    	</section>
+    	
+    	<section id="querying_and_understanding_condition">
+    		<h3>Querying and understanding the condition of an Availability Resource</h3>
+    		
+    		<p>The condition of a specific <span class="resource">oslc-availability:AvailabilityResource</span> is represented by its 
+    		<span class="resource">oslc-availability:AvailabilityCondition</span>. If a client is interested in the condition of an Availability Resource, 
+    		it can query this resource's Availability Condition by reading the Availability Resource's <span class="resource">oslc_asset:state</span> property.</p>
+    		
+    		<p>With the Availability Condition, a client can understand the state of the originated Availability Resource, 
+    		since when this state is in effect and who or what has contributed etc..</p>
+    		
+    		<p>Since a service provider must use at least one of the property values, defined in this specification, 
+    		for the state properties like <span class="resource">oslc-availability:currentState</span> and 
+    		<span class="resource">oslc-availability:consistentState</span>, the client has a fundamental understanding of the resource's condition. 
+    		If the service provider additionally uses own property values to describe the Availability Condition, 
+    		it should provide an explanation about how these property values have to be interpreted.</p>
+    		
+    		<p>If the Availability Resources of a service provider for example represent server applications (database management system, web server etc.), 
+    		the client can assume that an <span class="resource">oslc-availability:currentState</span> with the value 
+    		<span class="resource">http://open-services.net/ns/availability#Available</span> means that an application is up and running, 
+    		while a value of <span class="resource">http://open-services.net/ns/availability#Unavailable</span> means that it is offline.</p>
+    	</section>
+    	
+    	<section id="create_and_delete">
+    		<h3>Creating and deleting Availability Resources</h3>
+    		
+    		<p>Creation and deletion of Availability Resources – if provided by the service provider – is done as described in 
+    		[[!OSLC-CORE]], section <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Creation_ops">Resource Creation</a>
+    		and <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Removal">Resource Removal</a>.</p>
+    	</section>
+    	
+    	<section>
+    		<h3>Querying members of an Availability Group and review the overall status</h3>
+    		
+    		<p>To query all members of an Availability Group, a client must first identify this Availability Group, as described in the section 
+    		<a href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.</p>
+    		
+    		<p>As next step, the client can query all Availability Resources, where the <span class="resource">oslc-availability:memberOf</span> 
+    		property contains the identified Availability Group (see [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecQuery">Query Syntax</a>).</p>
+    		
+    		<p>To review the group's overall status, the client can read all members <span class="resource">oslc-availability:AvailabilityCondition</span>, 
+    		as described in section <a href="#querying_and_understanding_condition">Querying and understanding the condition of an Availability Resource</a>.</p>
+    		
+    		<p>If all <span class="resource">oslc-availability:consistenState</span> properties of the Availability Conditions contain the value 
+    		<span class="resource">http://open-services.net/ns/availability#Consistent</span>, the group's overall status is fine. 
+    		If at least one member's condition of the group contains the value <span class="resource">http://open-services.net/ns/availability#NotConsistent</span>, 
+    		the group may need operator intervention and the Availability Condition of this member should be investigated further.</p>
+    	</section>
+    	
+    	<section>
+    		<h3>Managing Availability Groups</h3>
+    		
+    		<p>Some Availability service providers might allow clients to manage an Availability Group's members, 
+    		so that they can add or remove Availability Resources to or from them. Group management is done using 
+    		<span class="resource">oslc-availability:MembershipActions</span>.</p>
+    		
+    		<p>The client needs to identify the Availability Group, 
+    		as described in the section <a href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.</p>
+    		
+    		<div>
+    			The Availability Group's oslc:action property lists all available <span class="resource">oslc-availability:MembershipActions</span> available for this group. 
+				The Action Profile that must be implemented by an Availability Service Provider, 
+				and therefore the recommended interaction pattern for clients, depends on the support of sub-domains:
+				
+				<ul>
+					<li>
+						Availability Service Providers that implement the <span class="resource">http://open-services.net/ns/availability#Automated</span> sub-domain, 
+						represent automated environments which are using <span class="resource">oslc_auto:AutomationPlans</span> for their management. 
+						They must support the Create an AutomationRequest-profile.<br /> 
+						To add or remove a member to a group, the client must select the group's Action with 
+						the matching <span class="resource">oslc-availability:membershipOperation</span> property. 
+						This Action's <span class="resource">oslc:binding</span> refers to the <span class="resource">oslc_auto:AutomationRequest</span>, 
+						the client must create to perform the desired operation. 
+						To identify the Availability Resource, that will be added or removed to or from the Availability Group, 
+						the client must identify the resource as <span class="resource">oslc_auto:inputParamter</span>, 
+						an <span class="resource">oslc_auto:ParameterInstance</span> with <span class="resource">oslc:name</span> 
+						of value <span class="resource">oslc-availability:AvailabilityResource</span>.
+					</li>
+					<li>
+						Availability Service Providers that are general purpose Availability providers, must support the POST RDF 
+						described by a OSLC Resource Shape to the Action resource-profile.
+						To update the membership to a group, clients locally update the <span class="resource">oscl-availability:memberOf</span>-property 
+						of an Availability Resource as desired and send this updated resource with a HTTP PUT operation to the Availability Resource's URI, 
+						see [[!OSLC-CORE]], section <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Update">Resource Update</a>.
+					</li>
+				</ul>
+			</div>
+			
+			<p>Note that only the relation between the group and the resource is deleted by this operation, 
+			neither the Availability Resource, nor the Availability Group is deleted. 
+			To delete a resource, see section <a href="#create_and_delete">Creating and deleting Availability Resources</a>.</p>
+    	</section>
+    	
+    	<section id="change_condition">
+    		<h3>Change the condition of an AvailabilityResource</h3>
+    		
+    		<p>Some Availability service providers might allow clients to change an Availability Resource's condition, 
+    		for example start an unavailable software application. Changing the condition is done using <span class="resource">oslc-availability:ConditionActions</span>.</p>
+    		
+    		<p>The client needs to identify the Availability Resource, 
+    		as described in the section <a href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.</p>
+    		
+    		<div>
+    			The Availability Resource's <span class="resource">oslc:action</span> property lists all available 
+    			<span class="resource">oslc-availability:ConditionActions</span> available for this resource.<br /> 
+				The Action Profile that must be implemented by an Availability Service Provider, and therefore the recommended interaction pattern for clients, depends on the support of sub-domains:
+				
+				<ul>
+					<li>
+						Availability Service Providers that implement the <span class="resource">http://open-services.net/ns/availability#Automated</span> sub-domain, 
+						represent automated environments which are using <span class="resource">oslc_auto:AutomationPlans</span> for their management.<br /> 
+						They must support the Create an AutomationRequest-profile. To change the condition of a resource, 
+						the client must select the resource's Action with the matching <span class="resource">oslc-availability:desiredState</span> property 
+						(for example <span class="resource">oslc-availability:Available</span>). 
+						This Action's oslc:binding refers to the <span class="resource">oslc_auto:AutomationRequest</span>, the client must create to perform the desired operation.
+					</li>
+					<li>
+						Availability Service Providers that are general purpose Availability providers, 
+						must support the POST RDF described by a OSLC Resource Shape to the Action resource-profile.<br />
+						To change the condition of a resource, clients locally update the <span class="resource">oscl-availability:AvailabilityCondition</span>'s 
+						<span class="resource">oscl-availability:desiredState</span>-property as desired and send 
+						this updated resource with a HTTP PUT operation to the Availability Condition's URI, 
+						see [[!OSLC-CORE]], section <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Update">Resource Update</a>.<br />
+						The Availability Condition can be fetched from the Availability Resource's <span class="resource">oslc_assed:state</span> property.
+					</li>
+				</ul>
+    		</div>
+    	</section>
+    	
+    	<section id="redundancy_information">
+    		<h3>Redundancy information</h3>
+    		
+    		<p><span class="resource">oslc-availability:RedundancyGroups</span> are a specific type of 
+    		<span class="resource">oslc-availability:AvailabilityGroups</span>, that group redundant resources.</p>
+    		
+    		<p>The redundant members can be queried as described in the section Querying members of an Availability Group and review the overall status. 
+    		It is very likely that all members of this group are <span class="resource">oslc-availability:RedundancyMembers</span>. 
+    		The <span class="resource">oslc-availability:redundancyRole</span> specifies the role of such an member within the group, 
+    		for example if it is the primary member, that should be active per default or the secondary one, that takes over if the primary one fails.</p>
+    		
+    		<p>The <span class="resource">oslc-availability:minAvailableMembers</span> and <span class="resource">oslc-availability:maxAvailableMembers</span> properties 
+    		of a Redundancy Group provides information about the redundancy goal, that should be achieved by this group, and therefore about the "level" of redundancy. 
+    		The <span class="resource">oslc-availability:minAvailableMembers</span> property indicates the minimum number of resources in the group that must be available, 
+    		otherwise the goal is not achieved and the Redundancy Group probably cannot provide its service as desired. 
+    		The <span class="resource">oslc-availability:maxAvailableMembers</span> property indicates the maximum number of resources in the group that should be available, 
+    		for example because the other members should be kept as fail-over members.</p>
+    		
+    		<p>If the actual number of group members, that are available, heads toward the <span class="resource">oslc-availability:minAvailableMembers</span> value, 
+    		the level of redundancy is low: If another member fails, the <span class="resource">availability:minAvailableMembers</span> value may be underrun and the Redundancy Group may miss its goals.</p>
+    		
+    		<p>If the actual number of group members, that are available, heads toward the  <span class="resource">oslc-availability:maxAvailableMembers</span> value, 
+    		the level of redundancy is high. Other members may still fail without underrunning the <span class="resource">availability:minAvailableMembers</span> value and the Redundancy Group still achieves its goals.</p>
+    	</section>
+    	
+    	<section>
+    		<h3>Typical Scenarios in the context of Availability</h3>
+    		
+    		<p>This section is informative.</p>
+    		
+    		<p>This section gives some example about handling with workloads in the context of Availability.</p>
+    		
+    		<p>Workloads are single entities or groups of entities executed on a server for the purpose of fulfilling a particular business value. 
+    		Examples are started tasks on a z/OS system, a middleware subsystem consisting of several processes / address spaces 
+    		or even multi-tiered business applications that can span multiple servers.</p>
+    		
+    		<section>
+    			<h4>Listing workloads</h4>
+    			
+    			<p>Workloads, represented as Availability Resources by an Availability service provider, 
+    			can be listed as described in the section <a href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.
+				The workloads status information can be retrieved as described in 
+				the section <a href="querying_and_understanding_condition">Querying and understanding the condition of an Availability Resource</a>.</p>
+    		</section>
+    		
+    		<section>
+    			<h4>Starting and stopping workloads</h4>
+    			
+    			<p>A workload, represented as Availability Resource by an Availability service provider, 
+    			can be started or stopped as described in the section <a href="#change_condition">Change the condition of an AvailabilityResource</a>.</p>
+    			
+    			<p>A stopped workload can be identified by its <span class="resource">oslc-availability:currentState</span> value of 
+    			<span class="resource">http://open-services.net/ns/availability#Unavailable</span>. 
+    			(It may have additional other values for this property, specified by the service provider, to provide more information about this condition.) 
+    			To start the workload, the client must update its <span class="resource">oslc-availability:desiredState</span> to a value of 
+    			<span class="resource">http://open-services.net/ns/availability#Available</span> (additional values, specified by the service provider, may be possible as well, 
+    			for example to differ between a cold or hot start).</p>
+    		</section>
+    		
+    		<section>
+    			<h4>Obtain redundancy information for a workload</h4>
+    			
+    			<p>A service, provided by a workload may be secured against outages: It is said to be highly available. 
+    			One possibility to secure a service against outages is redundancy. 
+    			The workload is covered by redundant components (software systems, hardware etc.), performing the same task. 
+    			If one of these components fails, the remaining components are still able to provide the service and the operator can repair or replace the failed component.</p>
+    			
+    			<p>A workload, that is covered by redundant components is represented as Redundancy Group by an Availability Service provider. 
+    			The Redundancy Group allows to identify the level of redundancy, it provides. The members of this group, the Redundancy Members, 
+    			provide the information about their state themselves (section <a href="querying_and_understanding_condition">Querying and understanding the condition of an Availability Resource</a>). 
+    			They also provide the information about their role in the context of redundancy: For example a group with two redundant members, 
+    			one configured as primary member, that is available per default. 
+    			The other configured as secondary member, available to take over of the primary one fails. See section <a href="#redundancy_information">Redundancy information</a> for further details.</p>
+    		</section>
+    	</section>
+    	
+    </section>
+    
+    
     
     <section class='appendix'>
-      <h2>Acknowledgements</h2>
-      <p>
-        Many thanks to Robin Berjon for making our lives so much easier with his cool tool.
-      </p>
+    	<h2>Future Prospects</h2>
+    	
+    	<section>
+    		<h3>Replication</h3>
+    		
+    		<p>A possible enhancement for future versions of this specification is the consideration of (data) replication. 
+    		Replication may also be seen as an Availability topic and is not covered yet by any other public OSLC specification.</p>
+    		
+    		<p>The introduction of a concept to reflect replication would also imply the introduction of a Recovery Point Objective (RPO)-goal 
+    		for Availability Components and its actual measurement for the Availability Conditions.</p>
+    	</section>
+    </section>
+  
+    <section>
+      <h2>Notices and References</h2>
+      
+      <section>
+      	<h3>Contributors</h3>
+      	
+      	<p>We thank Martin Pain (IBM) and John Arwe (IBM) a lot for their help and advice during the elaboration of this specification.</p>
+      </section>
+      
+      <section>
+      	<h3>Acknowledgements</h3>
+      	
+      	<p>Many thanks to Robin Berjon for making our lives so much easier with his cool tool.</p>
+      </section>
     </section>
     
     <section id='tof'></section>
