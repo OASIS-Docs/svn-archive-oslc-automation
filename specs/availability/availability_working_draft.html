@@ -6,7 +6,37 @@
     
     <!-- own CSS style adjustments -->
     <style type="text/css">
-    	/* tables have a thin white border, a blue header color
+    	/* only use 80% of the available space for text,
+    		to improve readability */
+    	p, ul {
+    		width: 80%;
+    	}
+    	/* draw border around figure and limit it in its space */  
+    	figure {
+    		padding:1px;
+    		border:1px solid black;
+    		width: 60%;
+    	}
+    	/* special style for HTTP GET, PUT, POST, DELETE verbs */
+    	em.http_verb {
+		    color: Navy;
+		    font-style: normal;
+		    font-variant: small-caps;
+		    text-transform: lowercase;
+		}
+		/* internal and external references use a sans-serif font */
+		a.int_ref, a.ext_ref {
+		    font-family: arial,helvetica,sans-serif;			
+		}
+		/* internal and external references start with a (different) arrow */
+		a.int_ref:before {
+			content: "\21E8 ";
+		}
+		a.ext_ref:before {
+			content : "\27A0 ";
+		}
+    	/* tables can use in general only 80% of the available space, 
+    		have a thin white border, a blue header color
     	 	and every second row is light blue */
 		table {
 		    width: 80%;
@@ -96,7 +126,7 @@
   <body>
   
     <section id='abstract'>  
-      <p>Defines an OSLC based specification to represent the availability of a system's resources across their life cycle with particular focus on high availability.</p>
+      <p>Defines an <acronym title="Open Services for Lifecycle Collaboration">OSLC</acronym> based specification to represent the availability of a system's resources across their life cycle with particular focus on high availability.</p>
     </section>
     
     <section id='sotd'>
@@ -109,7 +139,7 @@
       <h2>Introduction</h2>
 
 		<p>This specification builds on [[!OSLC-CORE]] to define the resources and operations supported by an
-		<acronym title="Open Services for Lifecycle Collaboration">OSLC</acronym> Availability provider. 
+		OSLC Availability provider. 
 		This specification is closely coupled with [[!OSLC-AUTO]], providing the possibility to modify the state of resources.
 		The Availability Specification is intended to represent the availability of a system's resources across their life cycle with particular focus on high availability. 
 		With a system we mean in general a software system, but it can be used for other types of systems.</p>
@@ -118,7 +148,9 @@
 		An implementation of this specification allows a consumer to see what resources belong to a system at all, 
 		the state/ health of them (are they currently available/ online, unavailable/ offline or in a problem state etc.) and how they are organized to ensure high availability.</p>
 
-		<p>The intent of this specification is to define the set of HTTP-based RESTful interfaces in terms of HTTP methods: GET, POST, PUT and DELETE, HTTP response codes, MIME type handling and resource formats. 
+		<p>The intent of this specification is to define the set of <acronym title="Hypertext Transfer Protocol">HTTP</acronym>-based <acronym title="Representational state transfer">REST</acronym>ful 
+		interfaces in terms of HTTP methods: <em class="http_verb">GET</em>, 
+		<em class="http_verb">POST</em>, <em class="http_verb">PUT</em> and <em class="http_verb">DELETE</em>, HTTP response codes, <acronym title="Multi-Purpose Internet Mail Extensions">MIME</acronym> type handling and resource formats. 
 		The capabilities of the interface definitions are driven by key integration scenarios and therefore don't represent a complete setup of operations on resources or resource types. 
 		The resource formats and operations may not match exactly the native models supported by availability service providers but are intended to be compatible with them.</p>
     </section>
@@ -128,7 +160,7 @@
     <section id="terminology">
       <h2>Terminology</h2>
       
-		<p>Terminology is based on W3C Linked Data Platform [[LDP]], W3C's Architecture of the World Wide Web [[WEBARCH]] and Hyper-text Transfer Protocol [[HTTP11]].</p>
+		<p>Terminology is based on <acronym title="World Wide Web Consortium">W3C</acronym> Linked Data Platform [[LDP]], W3C's Architecture of the World Wide Web [[WEBARCH]] and Hyper-text Transfer Protocol [[HTTP11]].</p>
       
 		<dl class="glossary">
 			<dt><strong>Service Provider</strong></dt>
@@ -182,7 +214,7 @@
 			Replication can be done synchronously or asynchronously.</p>
 			
 			<p>Finally, Availability Resources have a history. Looking at the history, it is possible to forecast their behaviour in the future, 
-			for example, projecting the expected planned downtime of an Availability Resource or to compute a Mean-Time-To-Repair (MTTR) value.</p>
+			for example, projecting the expected planned downtime of an Availability Resource or to compute a <acronym title="Mean-Time-To-Repair">MTTR</acronym> value.</p>
 
 			<p>Along with these attributes, a list of advanced automation scenarios come along that all together seem to justify the introduction of the concept of 
 			Availability Resources with their own scenarios and specification based on top of Automation.</p>
@@ -288,7 +320,7 @@
 					  <td>Partial Resource Representations</td>
 					  <td>SHOULD</td>
 					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Selective_Property_Values">Core</a></td>
-					  <td>OSLC service providers SHOULD support HTTP GET requests for retrieval of a subset of a resource&#8217;s properties via the oslc.properties URL parameter</td>
+					  <td>OSLC service providers SHOULD support HTTP <em class="http_verb">GET</em> requests for retrieval of a subset of a resource&#8217;s properties via the oslc.properties URL parameter</td>
 					</tr>
 					<tr>
 					  <td>Partial Resource Representations</td>
@@ -312,7 +344,7 @@
 					  <td>Creation Factories</td>
 					  <td>MAY</td>
 					  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Creation_Factories">Core</a></td>
-					  <td>OSLC service providers MAY provide creation factories to enable resource creation via HTTP POST</td>
+					  <td>OSLC service providers MAY provide creation factories to enable resource creation via HTTP <em class="http_verb">POST</em></td>
 					</tr>
 					<tr>
 					  <td>Query Capabilities</td>
@@ -387,40 +419,42 @@
 					  <td>OSLC service providers MAY provide error responses using Core-defined error formats</td>
 					</tr>
 					<tr>
-					  <td>RDF/XML Representations</td>
+					  <td><acronym title="Resource Description Framework">RDF</acronym>/<acronym title="Extensible Markup Language">XML</acronym> Representations</td>
 					  <td>MUST<sup>3</sup></td>
 					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">Core</a></td>
-					  <td>OSLC service providers MUST offer an RDF/XML representation for HTTP GET responses</td>
+					  <td>OSLC service providers MUST offer an RDF/XML representation for HTTP <em class="http_verb">GET</em> responses</td>
 					</tr>
 					<tr>
 					  <td>RDF/XML Representations</td>
 					  <td>MUST<sup>3</sup></td>
 					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">Core</a></td>
-					  <td>OSLC service providers MUST accept RDF/XML representations on PUT requests.</td>
+					  <td>OSLC service providers MUST accept RDF/XML representations on <em class="http_verb">PUT</em> requests.</td>
 					</tr>
 					<tr>
 					  <td>RDF/XML Representations</td>
 					  <td>MUST<sup>3</sup></td>
 					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">Core</a></td>
-					  <td>RDF/XML representations on POST requests whose semantic intent is to create a new resource instance.</td>
+					  <td>RDF/XML representations on <em class="http_verb">POST</em> requests whose semantic intent is to create a new resource instance.</td>
 					</tr>
 					<tr>
 					  <td>XML Representations</td>
 					  <td>MAY<sup>3</sup></td>
 					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_xml">Core</a></td>
-					  <td>OSLC service providers MAY provide a XML representation for HTTP GET, POST and PUT requests that conform to the Core Guidelines for XML.</td>
+					  <td>OSLC service providers MAY provide a XML representation for HTTP <em class="http_verb">GET</em>, <em class="http_verb">POST</em> and <em class="http_verb">PUT</em> requests 
+					  that conform to the Core Guidelines for XML.</td>
 					</tr>
 					<tr>
-					  <td>JSON Representations</td>
+					  <td><acronym title="JavaScript Object Notation">JSON</acronym> Representations</td>
 					  <td>MAY<sup>3</sup></td>
 					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_JSON">Core</a></td>
-					  <td>OSLC service providers MAY provide JSON representations for HTTP GET, POST and PUT requests that conform to the Core Guidelines for JSON</td>
+					  <td>OSLC service providers MAY provide JSON representations for HTTP <em class="http_verb">GET</em>, <em class="http_verb">POST</em> and <em class="http_verb">PUT</em> requests 
+					  that conform to the Core Guidelines for JSON</td>
 					</tr>
 					<tr>
-					  <td>HTML Representations</td>
+					  <td><acronym title="HyperText Markup Language">HTML</acronym> Representations</td>
 					  <td>SHOULD<sup>3</sup></td>
 					  <td><a href="#Availability_Service_Provider_HTTP">Availability</a>, <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#OSLC_Defined_Resource_Representa">Core</a></td>
-					  <td>OSLC service providers SHOULD provide HTML representations for HTTP GET requests</td>
+					  <td>OSLC service providers SHOULD provide HTML representations for HTTP <em class="http_verb">GET</em> requests</td>
 					</tr>
 					</tbody>
 					</table>
@@ -438,7 +472,7 @@
 	  <section>
 	  	<h3>Specification Versioning</h3>
 	  	
-	  	<p>See [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Specification_Versioning">Versioning section</a>.</p>
+	  	<p>See [[!OSLC-CORE]] <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Specification_Versioning">Versioning section</a>.</p>
 	  	
 	  </section>
 	  
@@ -494,13 +528,13 @@
 					  <td>crtv</td>
 					  <td><a href="http://open-services.net/ns/crtv#">http://open-services.net/ns/crtv#</a></td>
 					  <td>Vocabulary is expected to be commonly used by Availability providers, but is not required. 
-					  Defined in the [[!OSLC-RECONCIL]] domain.</td>
+					  Defined in the [[OSLC-RECONCIL]] domain.</td>
 					</tr>
 					<tr>
 					  <td>oslc_asset</td>
 					  <td><a href="http://open-services.net/ns/asset#">http://open-services.net/ns/asset#</a></td>
 					  <td>Vocabulary is expected to be commonly used by Availability providers, but is not required. 
-					  Defined in the [[!OSLC-ASSET]] domain.</td>
+					  Defined in the [[OSLC-ASSET]] domain.</td>
 					</tr>
 					<tr>
 					  <td>oslc_auto</td>
@@ -512,7 +546,7 @@
 					  <td>oslc_rm</td>
 					  <td><a href="http://open-services.net/ns/rm#">http://open-services.net/ns/rm#</a></td>
 					  <td>Vocabulary is expected to be commonly used by Availability providers, but is not required. 
-					  Defined in the [[!OSLC-RM]] domain.</td>
+					  Defined in the [[OSLC-RM]] domain.</td>
 					</tr>															
 					</tbody>
 				</table>	  		
@@ -525,37 +559,37 @@
 	  <section>
 	  	<h3>Resource Formats</h3>
 	  	
-	  	<p>In addition to the requirements for <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#OSLC_Defined_Resource_Representa">OSLC Defined Resource Representations</a>, 
+	  	<p>In addition to the requirements for <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#OSLC_Defined_Resource_Representa">OSLC Defined Resource Representations</a>, 
 	  	this section outlines further refinements and restrictions.</p>
 	  	
 	  	<p>See <a href="#http_method_support">HTTP Method support table</a> for further clarification on support for HTTP methods and media types for each OSLC Availability resource.</p>
 	  	
-   		<div>For HTTP GET requests on all OSLC Availability and OSLC Core defined resource types,
+   		<div>For HTTP <em class="http_verb">GET</em> requests on all OSLC Availability and OSLC Core defined resource types,
 	    	<ul>
 	    		<li>Availability Providers MUST provide RDF/XML representations. The RDF/XML representation SHOULD follow the guidelines outlined in 
-	    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">OSLC Core Representations Guidance for RDF/XML</a>.</li>
+	    		the <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_application_rdf_x">OSLC Core Representations Guidance for RDF/XML</a>.</li>
 	    		<li>Availability Providers MAY provide XML and JSON representations. If provided, the XML and JSON representations SHOULD follow the guidelines outlined in 
-	    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+	    		the <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
 	    		<li>Availability Consumers requesting RDF/XML SHOULD be prepared for any valid RDF/XML document. Availability Consumers requesting XML SHOULD be prepared for representations that 
-	    		follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-	    		<li>Availability Providers SHOULD support an [X]HTML representation and a user interface (UI) preview as defined by <a href="http://open-services.net/bin/view/Main/OslcCoreUiPreview">UI Preview Guidance</a>.</li>
+	    		follow the guidelines outlined in the <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+	    		<li>Availability Providers SHOULD support an [X]HTML representation and a user interface (UI) preview as defined by <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreUiPreview">UI Preview Guidance</a>.</li>
 	    	</ul>
     	</div>
     	
     	<div>
-    		For HTTP PUT/POST request formats for Availability resources,
+    		For HTTP <em class="http_verb">PUT</em>/<em class="http_verb">POST</em> request formats for Availability resources,
 	    	<ul>
 	    		<li>Availability Providers MUST accept RDF/XML representations and MAY accept XML representations. 
 	    		Availability Providers accepting RDF/XML SHOULD be prepared for any valid RDF/XML document. 
 	    		If XML is accepted, Availability Providers SHOULD be prepared for representations that follow the guidelines outlined in 
-	    		the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+	    		the <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
 	    		<li>Availability Providers MAY accept XML and JSON representations. Availability Providers accepting XML or JSON SHOULD 
-	    		be prepared for representations that follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+	    		be prepared for representations that follow the guidelines outlined in the <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
 	    	</ul>
     	</div>
     	
     	<div>
-    		For HTTP GET response formats for Query requests,
+    		For HTTP <em class="http_verb">GET</em> response formats for Query requests,
 	    	<ul>
 				<li>Availability Providers MUST provide RDF/XML and MAY provide JSON, XML, and Atom Syndication Format XML.</li>
 			</ul>
@@ -566,9 +600,9 @@
 	    	<ul>
 				<li>application/rdf+xml Availability Providers MUST respond with RDF/XML representation without restrictions.</li>
 				<li>application/xml Availability Providers SHOULD respond with OSLC-defined abbreviated XML representation as defined in 
-				the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+				the <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
 				<li>application/atom+xml Availability Providers SHOULD respond with Atom Syndication Format XML representation as defined in 
-				the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+				the <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
 				<li>If supported, the Atom Syndication Format XML representation SHOULD use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
 			</ul>
     	</div>	  	
@@ -578,13 +612,13 @@
 	  <section>
 	  	<h3>Authentication</h3>
 	  	
-	  	<p>See [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Authentication">Authentication section</a>. OSLC Availability puts no additional constraints on authentication.</p>
+	  	<p>See [[!OSLC-CORE]] <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Authentication">Authentication section</a>. OSLC Availability puts no additional constraints on authentication.</p>
 	  </section> 
 
 	  <section>
 	  	<h3>Error Responses</h3>
 	  	
-	  	<p>See [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Error_Responses">Error Responses section</a>. OSLC Availability puts no additional constraints on error responses.</p>
+	  	<p>See [[!OSLC-CORE]] <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Error_Responses">Error Responses section</a>. OSLC Availability puts no additional constraints on error responses.</p>
 	  </section>
 
 	  <section>
@@ -601,7 +635,7 @@
 	  	it may be helpful to provide an informative and useful textual label for that relationship instance. 
 	  	(This in addition to the relationship property URI and the object resource URI, which are also candidates for presentation to a user.) 
 	  	To this end, OSLC providers MAY support a dcterms:title link property in Availability resource representations, 
-	  	using the anchor approach outlined in the [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OslcCoreSpecAppendixLinks">Links Guidance</a>.</p>
+	  	using the anchor approach outlined in the [[!OSLC-CORE]] <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecAppendixLinks">Links Guidance</a>.</p>
 	  	
 	  	<p>RDF/XML and XML example using reified statement:</p>
 	  	
@@ -640,7 +674,7 @@
     	the namespaces defined in this specification.</p>
     	
     	<p>A list of properties is defined for each type of resource. 
-    	Most of these properties are identified in [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA">Appendix A: Common Properties</a>. 
+    	Most of these properties are identified in [[!OSLC-CORE]] <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA">Appendix A: Common Properties</a>. 
     	Any exceptions are noted. Relationship properties refer to other resources. 
     	These resources may be in any OSLC domain (including Availability).</p>
     	
@@ -659,7 +693,7 @@
         
         <p>If no specific set of properties is requested, all properties are returned - 
         both those defined in this specification as well as any provider-specific ones. 
-        See <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Selective_Property_Values">Selective Property Values</a> 
+        See <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Selective_Property_Values">Selective Property Values</a> 
         in [[!OSLC-CORE]].</p>
         
         <p><b>Note:</b> If the value-type of a property from this specification's resources is DateTime, it SHOULD contain the time zone information.</p>
@@ -710,12 +744,12 @@
 						     	execution by clients at the time the representation was formed.<br />
 						
 								A typical scenario for an action on an AvailabilityResource is to change its condition, 
-								e.g. to update its oslc-availability:desiredState so that a resource, 
+								e.g. to update its <code>oslc-availability:desiredState</code> so that a resource, 
 								representing a stopped software system, will be started.<br />
 						
 								In a distributed system, clients can lose race conditions that result 
 								in an "available"-appearing action's execution requests being rejected.
-								It is likely that the target resource will be an oslc-availability:ConditionAction 
+								It is likely that the target resource will be an <code>oslc-availability:ConditionAction</code> 
 								but that is not necessarily the case.
 							</td>
 						</tr>
@@ -726,7 +760,7 @@
 							<td>DateTime</td>
 							<td>Inline</td>
 							<td>any</td>
-							<td>Timestamp of resource creation (reference: [[!DUBLIN-CORE]])</td>
+							<td>Timestamp of resource creation (reference: [[DUBLIN-CORE]])</td>
 						</tr>
 						<tr>
 							<td><code>dcterms:creator</code></td>
@@ -735,7 +769,7 @@
 							<td>AnyResource</td>
 							<td>Either</td>
 							<td>any</td>
-							<td>Creator or creators of resource (reference: [[!DUBLIN-CORE]]). It is likely that the target resource will be an foaf:Person but that is not necessarily the case.</td>
+							<td>Creator or creators of resource (reference: [[DUBLIN-CORE]]). It is likely that the target resource will be an foaf:Person but that is not necessarily the case.</td>
 						</tr>				
 						<tr>
 							<td><code>dcterms:description</code></td>
@@ -744,7 +778,7 @@
 							<td>XMLLiteral</td>
 							<td>Inline</td>
 							<td>any</td>
-							<td>Descriptive text (reference: [[!DUBLIN-CORE]]) about the resource represented as rich text in XHTML content. SHOULD include only content that is valid and suitable inside an XHTML &lt; div&gt; element.</td>
+							<td>Descriptive text (reference: [[DUBLIN-CORE]]) about the resource represented as rich text in XHTML content. SHOULD include only content that is valid and suitable inside an XHTML &lt; div&gt; element.</td>
 						</tr>
 						<tr>
 							<td><code>dcterms:identifier</code></td>
@@ -771,7 +805,7 @@
 							<td>DateTime</td>
 							<td>Inline</td>
 							<td>any</td>
-							<td>Timestamp of latest resource modification (reference: [[!DUBLIN-CORE]]).</td>
+							<td>Timestamp of latest resource modification (reference: [[DUBLIN-CORE]]).</td>
 						</tr>
 						<tr>
 							<td><code>oslc:serviceProvider</code></td>
@@ -788,7 +822,7 @@
 							<td>unspecified</td>
 							<td>Resource</td>
 							<td>Either</td>
-							<td><a href="#AvailabilityCondition">oslc-availability:<br />AvailabilityCondition</a></td>
+							<td><a href="#AvailabilityCondition"><code>oslc-availability:<br />AvailabilityCondition</code></a></td>
 							<td>Detailed information about this Availability Resource's  state.</td>
 						</tr>
 						<tr>
@@ -807,7 +841,7 @@
 							<td>XMLLiteral</td>
 							<td>Inline</td>
 							<td>any</td>
-							<td>A name given to the resource (reference: [[!DUBLIN-CORE]]).</td>
+							<td>A name given to the resource (reference: [[DUBLIN-CORE]]).</td>
 						</tr>
 						<tr>
 							<td><code>rdf:type</code></td>
@@ -830,8 +864,8 @@
 							<td>any</td>
 							<td>
 								AvailabilityGroup, this AvailabilityResource is a member of and therefore is in a special high availability relationship with the other members.<br /> 
-								It is expected that the target of this link will be of type <a href="#AvailabilityGroup">oslc-availability:AvailabilityGroup</a> 
-								(or its sub-type <a href="#RedundancyGroup">oslc-availability:RedundancyGroup</a>), but this is not necessarily the case.
+								It is expected that the target of this link will be of type <a href="#AvailabilityGroup"><code>oslc-availability:AvailabilityGroup</code></a> 
+								(or its sub-type <a href="#RedundancyGroup"><code>oslc-availability:RedundancyGroup</code></a>), but this is not necessarily the case.
 							</td>
 						</tr>
 					</tbody>
@@ -893,8 +927,8 @@
 							<td>Inline</td>
 		        			<td>any</td>
 							<td>
-						    	Descriptive text (reference: [[!DUBLIN-CORE]]) about the resource represented as rich text in XHTML content. 
-						    	SHOULD include only content that is valid and suitable inside an XHTML &lt; div&gt; element.
+						    	Descriptive text (reference: [[DUBLIN-CORE]]) about the resource represented as rich text in XHTML content. 
+						    	SHOULD include only content that is valid and suitable inside an XHTML &lt;div&gt; element.
 							</td>
 						</tr>
 	        			<tr>
@@ -927,7 +961,7 @@
 							<td>Inline</td>
 		        			<td>any</td>
 							<td>
-						    	Timestamp of latest resource modification (reference: [[!DUBLIN-CORE]]): The point in time this condition has occurred.
+						    	Timestamp of latest resource modification (reference: [[DUBLIN-CORE]]): The point in time this condition has occurred.
 							</td>
 						</tr>
 	        			<tr>
@@ -938,7 +972,7 @@
 							<td>Inline</td>
 		        			<td>any</td>
 							<td>
-						    	A name given to the resource (reference: [[!DUBLIN-CORE]]).
+						    	A name given to the resource (reference: [[DUBLIN-CORE]]).
 							</td>
 						</tr>
 						<tr>
@@ -963,8 +997,8 @@
 							<td>
 								Used to indicate if the <a href="#AvailabilityResource">Availability Resource</a> is in a consistent state, 
 								based on values defined by the service provider. 
-								It is very likely that this property is used as a compound state of the <a href="#currentState">oslc-availability:currentState</a> 
-								and <a href="#desiredState">oslc-availability:desiredState</a>, but this is no necessarily the case.<br />
+								It is very likely that this property is used as a compound state of the <a href="#currentState"><code>oslc-availability:currentState</code></a> 
+								and <a href="#desiredState"><code>oslc-availability:desiredState</code></a>, but this is no necessarily the case.<br />
 
 								It is expected that this will be a resource reference to a definition of a valid target type on the service provider.
 							</td>
@@ -991,7 +1025,7 @@
 							<td>any</td>
 							<td>
 									Used to indicate the desired state of an <a href="#AvailabilityResource">Availability Resource</a> based on values defined by the service provider.
-									If not set, it is assumed that the Availabilty Resource's <a href="#currentState">oslc-availability:currentState</a> is the desired state.
+									If not set, it is assumed that the Availabilty Resource's <a href="#currentState"><code>oslc-availability:currentState</code></a> is the desired state.
 									It is expected that this will be a resource reference to a definition of a valid target type on the service provider.
 							</td>
 						</tr>						
@@ -1013,11 +1047,11 @@
         			</tr>
         			<tr>
         				<td>Description:</td>
-        				<td>An AvailabilityGroup groups several <a href="AvailabilityResource">AvailabilityResources</a>, that are in some special relationship to each other in the context of (high) availability. 
+        				<td>An AvailabilityGroup groups several <a href="#AvailabilityResource">AvailabilityResources</a>, that are in some special relationship to each other in the context of (high) availability. 
         				The exact nature of this special relationship is not constrained by the definition of AvailabilityGroup, 
         				but it might be conveyed and/or constrained by other types that the resource has.
-						It is possible, that an AvailabilityGroup is an AvailabilityResource itself (<a href="http://www.w3.org/TR/rdf-schema/#ch_subclassof">rdfs:subClassOf</a>: 
-						<a href="AvailabilityResource">AvailabilityResource</a>), but that is not necessarily the case.</td>
+						It is possible, that an AvailabilityGroup is an AvailabilityResource itself (<a href="http://www.w3.org/TR/rdf-schema/#ch_subclassof"><code>rdfs:subClassOf</code></a>: 
+						<a href="#AvailabilityResource">AvailabilityResource</a>), but that is not necessarily the case.</td>
         			</tr>
         			<tr>
         				<td>Type URI:</td>
@@ -1068,7 +1102,7 @@
 							<td>Either</td>
 		        			<td>any</td>
 							<td>
-									Contributor or contributors to this resource (reference: [[!DUBLIN-CORE]]). 
+									Contributor or contributors to this resource (reference: [[DUBLIN-CORE]]). 
 									It is likely that the target resource will be a <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#foaf_Person_Resource">foaf:Person</a>
 									but that is not necessarily the case.
 							</td>
@@ -1081,7 +1115,7 @@
 							<td>Either</td>
 		        			<td>any</td>
 							<td>
-									Creator or creators of resource (reference: [[!DUBLIN-CORE]]). 
+									Creator or creators of resource (reference: [[DUBLIN-CORE]]). 
 									It is likely that the target resource will be an <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#foaf_Person_Resource">foaf:Person</a>
 									but that is not necessarily the case.
 							</td>
@@ -1094,7 +1128,7 @@
 							<td>Inline</td>
 		        			<td>any</td>
 							<td>
-									Timestamp of resource creation (reference: [[!DUBLIN-CORE]])
+									Timestamp of resource creation (reference: [[DUBLIN-CORE]])
 							</td>
 						</tr>
 	        			<tr>
@@ -1105,8 +1139,8 @@
 							<td>Inline</td>
 		        			<td>any</td>
 							<td>
-						    	Descriptive text (reference: [[!DUBLIN-CORE]]) about the resource represented as rich text in XHTML content. 
-						    	SHOULD include only content that is valid and suitable inside an XHTML &lt; div&gt; element.
+						    	Descriptive text (reference: [[DUBLIN-CORE]]) about the resource represented as rich text in XHTML content. 
+						    	SHOULD include only content that is valid and suitable inside an XHTML &lt;div&gt; element.
 							</td>
 						</tr>
 	        			<tr>
@@ -1139,7 +1173,7 @@
 							<td>Inline</td>
 		        			<td>any</td>
 							<td>
-						    	Timestamp of latest resource modification (reference: [[!DUBLIN-CORE]]).
+						    	Timestamp of latest resource modification (reference: [[DUBLIN-CORE]]).
 						    	Updates to the states/ condition of this group's members are not tracked by this property, but changes in group membership are tracked by this property.
 							</td>
 						</tr>
@@ -1169,7 +1203,7 @@
 							<td>Inline</td>
 		        			<td>any</td>
 							<td>
-						    	A name given to the resource (reference: [[!DUBLIN-CORE]]).
+						    	A name given to the resource (reference: [[DUBLIN-CORE]]).
 							</td>
 						</tr>
 						<tr>
@@ -1468,22 +1502,22 @@
 		<section id="Action_specification_profiles">
 			<h3>OSLC Actions Specification Profiles</h3>
 			
-			<p>The [[!OSLC-ACTION]] <a href="http://open-services.net/wiki/core/Actions-2.0/#Specification-profiles">profile</a> a provider of this specification MUST 
-			support depends on the value in the <code>oslc:usage</code> attribute on the oslc:Service resource, 
-			see section <a href="#availability_provider_sub_domains">Availability Provider Sub-Domains</a> of this specification.</p>
+			<p>The [[!OSLC-ACTION]] <a class="ext_ref" href="http://open-services.net/wiki/core/Actions-2.0/#Specification-profiles">profile</a>, a provider of this specification MUST 
+			support, depends on the value in the <code>oslc:usage</code> attribute on the oslc:Service resource, 
+			see section <a class="int_ref" href="#availability_provider_sub_domains">Availability Provider Sub-Domains</a> of this specification.</p>
 			
 			<p>If the Availability Resources are <a href="http://open-services.net/ns/availability#Automated">automated</a> 
-			(see section <a href="#availability_provider_sub_domains">Availability Provider Sub-Domains</a>), 
+			(see section <a class="int_ref" href="#availability_provider_sub_domains">Availability Provider Sub-Domains</a>), 
 			the Action Profile Create an Automation Request MUST be supported. 
-			If not, the Action Profile POST RDF described by a OSLC Resource Shape to the Action resource MUST be supported instead.</p>
+			If not, the Action Profile <em class="http_verb">POST</em> RDF described by a OSLC Resource Shape to the Action resource MUST be supported instead.</p>
 			
-			<p>The profiles suggested in this section are already defined in [[!OSLC-ACTION]] <a href="http://open-services.net/wiki/core/Actions-2.0/#Specification-profiles">specification profiles</a>.
+			<p>The profiles suggested in this section are already defined in [[!OSLC-ACTION]] <a class="ext_ref" href="http://open-services.net/wiki/core/Actions-2.0/#Specification-profiles">specification profiles</a>.
 			All other suggested profiles in this specification are suggested for implementation, but not enforced. Providers can additionally implement other profiles as well.</p>
 			
 			<section>
-				<h4>Profile: POST RDF described by a OSLC Resource Shape to the Action resource</h4>
+				<h4>Profile: <em class="http_verb">POST</em> RDF described by a OSLC Resource Shape to the Action resource</h4>
 				
-				<p>As described in [[!OSLC-ACTION]], section <a href="http://open-services.net/wiki/core/Actions-2.0/#profile_POST_resource_shape">Specification profile definitions</a>.</p>
+				<p>As described in [[!OSLC-ACTION]], section <a class="ext_ref" href="http://open-services.net/wiki/core/Actions-2.0/#profile_POST_resource_shape">Specification profile definitions</a>.</p>
 				
 				<p>Service providers with an <code>oslc:usage</code> of http://open-services.net/ns/core#default MUST support this profile.
 				The action's binding SHOULD specify <code>oslc:usage</code> = <code>oslc:default</code> in this case.</p>
@@ -1509,7 +1543,7 @@
 			<section>
 				<h4>Profile: Create an Automation Request</h4>
 				
-				<p>As described in [[!OSLC-ACTION]], section <a href="http://open-services.net/wiki/core/Actions-2.0/#profile_automation_request">Specification profile definitions</a> 
+				<p>As described in [[!OSLC-ACTION]], section <a class="ext_ref" href="http://open-services.net/wiki/core/Actions-2.0/#profile_automation_request">Specification profile definitions</a> 
 				and in [[!OSLC-AUTO]].</p>
 				
 				<p>Service providers with an oslc:usage of http://open-services.net/ns/availability#Automated MUST support this profile.
@@ -1521,8 +1555,8 @@
 					<code>oslc_auto:AutomationRequest</code> to execute an <code>oslc_auto:AutomationPlan</code>, that is 
 					responsible for handle all necessary steps in an automated environment.</p>
 					
-					<p>An <code><a href="#AvailabilityGroup">oslc-availability:AvailabilityGroup</a></code> list all executable membership operations as 
-					<code><a href="#MembershipAction">oslc-availability:MembershipActions</a></code> through its <code>oslc:Action</code> property. 
+					<p>An <a href="#AvailabilityGroup"><code>oslc-availability:AvailabilityGroup</code></a> list all executable membership operations as 
+					<a href="#MembershipAction"><code>oslc-availability:MembershipActions</code></a> through its <code>oslc:Action</code> property. 
 					The Membership Action's <code>oslc-availability:membershipOperation</code> property tells the client what operation will be performed by this action.</p>
 					
 					<p>The Action bindings http:body of the desired membership operation contains the <code>oslc_auto:AutomationRequest</code>, 
@@ -1532,7 +1566,7 @@
 					The Availability Resource, that will be added or removed, must be identified by the client within the 
 					<code>oslc_auto:AutomationRequest</code> as <code>oslc_auto:inputParameter</code>, 
 					an <code>oslc_auto:ParameterInstance</code> with <code>oslc:name</code> 
-					of value <code><a href="#AvailabilityResource">oslc-availability:AvailabilityResource</a></code>.</p>
+					of value <a href="#AvailabilityResource"><code>oslc-availability:AvailabilityResource</code></a>.</p>
 					
 					<p>The client can verify that the operation was successful by consulting the <code>oslc_auto:AutomationResult</code> object, 
 					that is the result of its Automation Request. (See [[!OSLC-AUTO]] for further details.)</p>
@@ -1544,8 +1578,8 @@
 					creating an <code>oslc_auto:AutomationRequest</code> to execute an <code>oslc_auto:AutomationPlan</code>, 
 					that is responsible for handle all necessary steps in an automated environment.</p>
 					
-					<p>An <code><a href="#AvailabilityResource">oslc-availability:AvailabilityResource</a></code> lists all possible condition changes, 
-					that can be performed on this resource as <code><a href="#ConditionAction">oslc-availability:ConditionActions</a></code> 
+					<p>An <a href="#AvailabilityResource"><code>oslc-availability:AvailabilityResource</code></a> lists all possible condition changes, 
+					that can be performed on this resource as <a href="#ConditionAction"><code>oslc-availability:ConditionActions</code></a> 
 					through its <code>oslc:Action</code> property. 
 					The Condition Action's <code>oslc-availability:desiredState</code> property tells the client what condition change will be performed by this action.</p>
 					
@@ -1574,7 +1608,7 @@
     		<p>An instance of an OSLC Availability service provider might provide services for one or more particular 
     		Availability sub-domains (e.g. automated resources). Availability service providers MAY declare sub-domain information 
     		in the Service Provider document by specifying a sub-domain value in the <code>oslc:usage</code> attribute on 
-    		the <code>oslc:Service</code> resource in the Service Provider document. (See [[!OSLC-CORE]]<a href="http://open-services.net/ns/core#Service">Service</a> for more details.)</p>
+    		the <code>oslc:Service</code> resource in the Service Provider document. (See [[!OSLC-CORE]] <a class="ext_ref" href="http://open-services.net/ns/core#Service">Service</a> for more details.)</p>
     		
     		<div>
     			Valid sub-domain values are:
@@ -1591,30 +1625,30 @@
     		
     		<p>An Availability service provider which is a general-purpose availability provider, or a provider not wanting to provide a sub-domain 
     		should provide an <code>oslc:usage</code> value of 
-    		<code><a href="http://open-services.net/ns/core#default">http://open-services.net/ns/core#default</a></code>. 
+    		<a href="http://open-services.net/ns/core#default"><code>http://open-services.net/ns/core#default</code></a>. 
     		If no <code>oslc:usage</code> attribute indicating a sub-domain is present, the default is assumed to be 
-    		<code><a href="http://open-services.net/ns/core#default">http://open-services.net/ns/core#default</a></code>.
-			Such service providers MUST support the POST RDF described by a OSLC Resource Shape to the Action resource Action Profile, to allow a manual update of resources.</p>
+    		<a href="http://open-services.net/ns/core#default"><code>http://open-services.net/ns/core#default</code></a>.
+			Such service providers MUST support the <em class="http_verb">POST</em> RDF described by a OSLC Resource Shape to the Action resource Action Profile, to allow a manual update of resources.</p>
     	</section>
     	
     	<section>
     		<h3>Resource Shapes</h3>
     		
     		<p>OSLC Availability service providers MAY support <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#oslc_ResourceShape_Resource">Resource Shapes</a>
-    		as defined in [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA">Appendix A</a>.</p>
+    		as defined in [[!OSLC-CORE]] <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA">Appendix A</a>.</p>
     	</section>
     	
     	<section>
     		<h3>Service Provider Resource</h3>
     		
     		<p>OSLC Availability service providers MUST provide a 
-    		<a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">Service Provider Resource</a> that can be retrieved at an implementation dependent URI.</p>
+    		<a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">Service Provider Resource</a> that can be retrieved at an implementation dependent URI.</p>
     		
-    		<p>OSLC Availability service providers MAY provide a <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Catalog_Resources">Service Provider Catalog Resource</a> 
+    		<p>OSLC Availability service providers MAY provide a <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Catalog_Resources">Service Provider Catalog Resource</a> 
     		that can be retrieved at an implementation dependent URI.</p>
     		
     		<p>It is RECOMMENDED that OSLC Availability service providers provide a <code>oslc:serviceProvider</code> property for 
-    		their defined resources that will be the URI to a <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">Service Provider Resource</a>.</p>
+    		their defined resources that will be the URI to a <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">Service Provider Resource</a>.</p>
     	</section>
     	
     	<section>
@@ -1641,7 +1675,7 @@
     		
     		<p>If shape information is NOT present with the Query Capability, 
     		service providers SHOULD use the default properties defined 
-    		in [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Specifying_the_shape_of_a_query">RDF/XML Examples</a> to contain the result.</p>
+    		in [[!OSLC-CORE]] <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Specifying_the_shape_of_a_query">RDF/XML Examples</a> to contain the result.</p>
     		
     		<section>
     			<h4>Selective Property Values</h4>
@@ -1654,7 +1688,7 @@
     		<h3>Delegated UIs</h3>
     		
     		<p>OSLC Availability service providers support the selection and creation of Availability resources as defined by 
-    		<a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Delegated_User_Interface_Dialogs">Delegated UIs</a> in [[!OSLC-CORE]].</p>
+    		<a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Delegated_User_Interface_Dialogs">Delegated UIs</a> in [[!OSLC-CORE]].</p>
     		
     		<p>The service providers supports requirements for delegated UIs is as follows:</p>
     		
@@ -1784,7 +1818,7 @@
     <section id="http_method_support">
     	<h2>Availability Service Provider HTTP method support</h2>
     	
-    	<p>Support for all HTTP methods in the <a href="#compliance">compliance table</a> 
+    	<p>Support for all HTTP methods in the <a class="int_ref" href="#compliance">compliance table</a> 
     	is not required for all Availability resources. The following table summarizes the requirements for each resource type, HTTP method and for each media type.</p>
     	
     	<div class="http_method_support">
@@ -1803,7 +1837,7 @@
     			<tbody>
     				<tr><td colspan="7"><a href="#AvailabilityResource">AvailabilityResource</a></td></tr>
     				<tr>
-    					<td>GET</td>
+    					<td><em class="http_verb">GET</em></td>
     					<td>MUST</td>
     					<td>MAY</td>
     					<td>SHOULD</td>
@@ -1812,7 +1846,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>PUT</td>
+    					<td><em class="http_verb">PUT</em></td>
     					<td>MAY</td>
     					<td>MAY</td>
     					<td>MAY</td>
@@ -1821,7 +1855,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>POST</td>
+    					<td><em class="http_verb">POST</em></td>
     					<td>MAY</td>
     					<td>MAY</td>
     					<td>MAY</td>
@@ -1830,7 +1864,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>DELETE</td>
+    					<td><em class="http_verb">DELETE</em></td>
     					<td>N/A</td>
     					<td>N/A</td>
     					<td>N/A</td>
@@ -1841,7 +1875,7 @@
     				
     				<tr><td colspan="7"><a href="#AvailabilityCondition">AvailabilityCondition</a></td></tr>
     				<tr>
-    					<td>GET</td>
+    					<td><em class="http_verb">GET</em></td>
     					<td>MUST</td>
     					<td>MAY</td>
     					<td>SHOULD</td>
@@ -1850,7 +1884,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>PUT</td>
+    					<td><em class="http_verb">PUT</em></td>
     					<td>MAY</td>
     					<td>MAY</td>
     					<td>MAY</td>
@@ -1859,7 +1893,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>POST</td>
+    					<td><em class="http_verb">POST</em></td>
     					<td>MAY</td>
     					<td>MAY</td>
     					<td>MAY</td>
@@ -1868,7 +1902,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>DELETE</td>
+    					<td><em class="http_verb">DELETE</em></td>
     					<td>N/A</td>
     					<td>N/A</td>
     					<td>N/A</td>
@@ -1879,7 +1913,7 @@
 
     				<tr><td colspan="7"><a href="#AvailabilityGroup">AvailabilityGroup</a></td></tr>
     				<tr>
-    					<td>GET</td>
+    					<td><em class="http_verb">GET</em></td>
     					<td>MUST</td>
     					<td>MAY</td>
     					<td>SHOULD</td>
@@ -1888,7 +1922,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>PUT</td>
+    					<td><em class="http_verb">PUT</em></td>
     					<td>MAY</td>
     					<td>MAY</td>
     					<td>MAY</td>
@@ -1897,7 +1931,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>POST</td>
+    					<td><em class="http_verb">POST</em></td>
     					<td>MAY</td>
     					<td>MAY</td>
     					<td>MAY</td>
@@ -1906,7 +1940,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>DELETE</td>
+    					<td><em class="http_verb">DELETE</em></td>
     					<td>N/A</td>
     					<td>N/A</td>
     					<td>N/A</td>
@@ -1917,7 +1951,7 @@
     				
     				<tr><td colspan="7"><a href="#RedundancyMember">RedundancyMember</a></td></tr>
     				<tr>
-    					<td>GET</td>
+    					<td><em class="http_verb">GET</em></td>
     					<td>MUST</td>
     					<td>MAY</td>
     					<td>SHOULD</td>
@@ -1926,7 +1960,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>PUT</td>
+    					<td><em class="http_verb">PUT</em></td>
     					<td>MAY</td>
     					<td>MAY</td>
     					<td>MAY</td>
@@ -1935,7 +1969,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>POST</td>
+    					<td><em class="http_verb">POST</em></td>
     					<td>MAY</td>
     					<td>MAY</td>
     					<td>MAY</td>
@@ -1944,7 +1978,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>DELETE</td>
+    					<td><em class="http_verb">DELETE</em></td>
     					<td>N/A</td>
     					<td>N/A</td>
     					<td>N/A</td>
@@ -1955,7 +1989,7 @@
     				
     				<tr><td colspan="7"><a href="#RedundancyGroup">RedundancyGroup</a></td></tr>
     				<tr>
-    					<td>GET</td>
+    					<td><em class="http_verb">GET</em></td>
     					<td>MUST</td>
     					<td>MAY</td>
     					<td>SHOULD</td>
@@ -1964,7 +1998,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>PUT</td>
+    					<td><em class="http_verb">PUT</em></td>
     					<td>MAY</td>
     					<td>MAY</td>
     					<td>MAY</td>
@@ -1973,7 +2007,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>POST</td>
+    					<td><em class="http_verb">POST</em></td>
     					<td>MAY</td>
     					<td>MAY</td>
     					<td>MAY</td>
@@ -1982,7 +2016,7 @@
     					<td>N/A</td>
     				</tr>
     				<tr>
-    					<td>DELETE</td>
+    					<td><em class="http_verb">DELETE</em></td>
     					<td>N/A</td>
     					<td>N/A</td>
     					<td>N/A</td>
@@ -2012,7 +2046,7 @@
     		
     		<p>An Availability Resource's <code>dcterms:identifier</code> properties must be unique within the scope of the service provider, 
     		as should be their <code>dcterms:title</code> properties. Therefore these properties can be used by clients to identify and query 
-    		for specific Availability Resources. (Also see [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecQuery">Query Syntax</a>.)</p>
+    		for specific Availability Resources. (Also see [[!OSLC-CORE]] <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecQuery">Query Syntax</a>.)</p>
     		
     		<p>If a client is only interested in Availability Groups or even only in Redundancy Groups or Redundancy Members, 
     		it can query for them using the <code>rdf:type</code> field in the query parameters.</p>
@@ -2044,21 +2078,21 @@
     		<h3>Creating and deleting Availability Resources</h3>
     		
     		<p>Creation and deletion of Availability Resources – if provided by the service provider – is done as described in 
-    		[[!OSLC-CORE]], section <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Creation_ops">Resource Creation</a>
-    		and <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Removal">Resource Removal</a>.</p>
+    		[[!OSLC-CORE]], section <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Creation_ops">Resource Creation</a>
+    		and <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Removal">Resource Removal</a>.</p>
     	</section>
     	
     	<section>
     		<h3>Querying members of an Availability Group and review the overall status</h3>
     		
     		<p>To query all members of an Availability Group, a client must first identify this Availability Group, as described in the section 
-    		<a href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.</p>
+    		<a class="int_ref" href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.</p>
     		
     		<p>As next step, the client can query all Availability Resources, where the <code>oslc-availability:memberOf</code> 
-    		property contains the identified Availability Group (see [[!OSLC-CORE]] <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecQuery">Query Syntax</a>).</p>
+    		property contains the identified Availability Group (see [[!OSLC-CORE]] <a class="ext_ref" href="http://open-services.net/bin/view/Main/OSLCCoreSpecQuery">Query Syntax</a>).</p>
     		
     		<p>To review the group's overall status, the client can read all members <code>oslc-availability:AvailabilityCondition</code>, 
-    		as described in section <a href="#querying_and_understanding_condition">Querying and understanding the condition of an Availability Resource</a>.</p>
+    		as described in section <a class="int_ref" href="#querying_and_understanding_condition">Querying and understanding the condition of an Availability Resource</a>.</p>
     		
     		<p>If all <code>oslc-availability:consistenState</code> properties of the Availability Conditions contain the value 
     		<code>http://open-services.net/ns/availability#Consistent</code>, the group's overall status is fine. 
@@ -2074,10 +2108,10 @@
     		<code>oslc-availability:MembershipActions</code>.</p>
     		
     		<p>The client needs to identify the Availability Group, 
-    		as described in the section <a href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.</p>
+    		as described in the section <a class="int_ref" href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.</p>
     		
     		<div>
-    			The Availability Group's oslc:action property lists all available <code>oslc-availability:MembershipActions</code> available for this group. 
+    			The Availability Group's <code>oslc:action</code> property lists all available <code>oslc-availability:MembershipActions</code> available for this group. 
 				The Action Profile that must be implemented by an Availability Service Provider, 
 				and therefore the recommended interaction pattern for clients, depends on the support of sub-domains:
 				
@@ -2100,14 +2134,14 @@
 						described by a OSLC Resource Shape to the Action resource-profile.
 						To update the membership to a group, clients locally update the <code>oscl-availability:memberOf</code>-property 
 						of an Availability Resource as desired and send this updated resource with a HTTP PUT operation to the Availability Resource's URI, 
-						see [[!OSLC-CORE]], section <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Update">Resource Update</a>.
+						see [[!OSLC-CORE]], section <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Update">Resource Update</a>.
 					</li>
 				</ul>
 			</div>
 			
 			<p>Note that only the relation between the group and the resource is deleted by this operation, 
 			neither the Availability Resource, nor the Availability Group is deleted. 
-			To delete a resource, see section <a href="#create_and_delete">Creating and deleting Availability Resources</a>.</p>
+			To delete a resource, see section <a class="int_ref" href="#create_and_delete">Creating and deleting Availability Resources</a>.</p>
     	</section>
     	
     	<section id="change_condition">
@@ -2117,7 +2151,7 @@
     		for example start an unavailable software application. Changing the condition is done using <code>oslc-availability:ConditionActions</code>.</p>
     		
     		<p>The client needs to identify the Availability Resource, 
-    		as described in the section <a href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.</p>
+    		as described in the section <a class="int_ref" href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.</p>
     		
     		<div>
     			The Availability Resource's <code>oslc:action</code> property lists all available 
@@ -2131,15 +2165,15 @@
 						They must support the Create an AutomationRequest-profile. To change the condition of a resource, 
 						the client must select the resource's Action with the matching <code>oslc-availability:desiredState</code> property 
 						(for example <code>oslc-availability:Available</code>). 
-						This Action's oslc:binding refers to the <code>oslc_auto:AutomationRequest</code>, the client must create to perform the desired operation.
+						This Action's <code>oslc:binding</code> refers to the <code>oslc_auto:AutomationRequest</code>, the client must create to perform the desired operation.
 					</li>
 					<li>
 						Availability Service Providers that are general purpose Availability providers, 
-						must support the POST RDF described by a OSLC Resource Shape to the Action resource-profile.<br />
+						must support the <em class="http_verb">POST</em> RDF described by a OSLC Resource Shape to the Action resource-profile.<br />
 						To change the condition of a resource, clients locally update the <code>oscl-availability:AvailabilityCondition</code>'s 
 						<code>oscl-availability:desiredState</code>-property as desired and send 
-						this updated resource with a HTTP PUT operation to the Availability Condition's URI, 
-						see [[!OSLC-CORE]], section <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Update">Resource Update</a>.<br />
+						this updated resource with a HTTP <em class="http_verb">PUT</em> operation to the Availability Condition's URI, 
+						see [[!OSLC-CORE]], section <a class="ext_ref" href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Update">Resource Update</a>.<br />
 						The Availability Condition can be fetched from the Availability Resource's <code>oslc_assed:state</code> property.
 					</li>
 				</ul>
@@ -2184,16 +2218,16 @@
     			<h4>Listing workloads</h4>
     			
     			<p>Workloads, represented as Availability Resources by an Availability service provider, 
-    			can be listed as described in the section <a href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.
+    			can be listed as described in the section <a class="int_ref" href="#querying_and_identifying_availability">Querying and identifying Availability Resources and Availability Groups</a>.
 				The workloads status information can be retrieved as described in 
-				the section <a href="querying_and_understanding_condition">Querying and understanding the condition of an Availability Resource</a>.</p>
+				the section <a class="int_ref" href="#querying_and_understanding_condition">Querying and understanding the condition of an Availability Resource</a>.</p>
     		</section>
     		
     		<section>
     			<h4>Starting and stopping workloads</h4>
     			
     			<p>A workload, represented as Availability Resource by an Availability service provider, 
-    			can be started or stopped as described in the section <a href="#change_condition">Change the condition of an AvailabilityResource</a>.</p>
+    			can be started or stopped as described in the section <a class="int_ref" href="#change_condition">Change the condition of an AvailabilityResource</a>.</p>
     			
     			<p>A stopped workload can be identified by its <code>oslc-availability:currentState</code> value of 
     			<code>http://open-services.net/ns/availability#Unavailable</code>. 
@@ -2213,10 +2247,10 @@
     			
     			<p>A workload, that is covered by redundant components is represented as Redundancy Group by an Availability Service provider. 
     			The Redundancy Group allows to identify the level of redundancy, it provides. The members of this group, the Redundancy Members, 
-    			provide the information about their state themselves (section <a href="querying_and_understanding_condition">Querying and understanding the condition of an Availability Resource</a>). 
+    			provide the information about their state themselves (section <a class="int_ref" href="#querying_and_understanding_condition">Querying and understanding the condition of an Availability Resource</a>). 
     			They also provide the information about their role in the context of redundancy: For example a group with two redundant members, 
     			one configured as primary member, that is available per default. 
-    			The other configured as secondary member, available to take over of the primary one fails. See section <a href="#redundancy_information">Redundancy information</a> for further details.</p>
+    			The other configured as secondary member, available to take over of the primary one fails. See section <a class="int_ref" href="#redundancy_information">Redundancy information</a> for further details.</p>
     		</section>
     	</section>
     	
