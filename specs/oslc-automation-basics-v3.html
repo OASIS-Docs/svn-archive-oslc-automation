@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns='http://www.w3.org/1999/xhtml'>
+<head>
+<meta charset='utf-8' />
+<title>OSLC Automation Basics 3.0</title>
+<script
+	src='http://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js'
+	async class='remove'></script>
+<script class='remove'>
+	var respecConfig = {
+		specStatus : "WD",
+		shortName : "oslc-automation-basics",
+		chairs : [ {
+			name : "Martin Pain",
+			url : "http://www.ibm.com/"
+		} ],
+		editors : [ {
+			name : "Martin Pain",
+			url : "http://www.ibm.com/"
+		} ],
+		wg : "OASIS OSLC Automation TC",
+		wgURI : "https://www.oasis-open.org/apps/org/workgroup/oslc-automation/",
+		wgPublicList : "oslc-automation-comment",
+		wgPatentURI : "XXX",
+		edDraftURI : "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-automation/specs/oslc-automation-basics-v3.html",
+		localBiblio : {
+          "OSLCCore2": {
+              title:    "OSLC Core 2.0",
+              href:     "http://open-services.net/bin/view/Main/OslcCoreSpecification",
+              authors:  [
+                  "S. Speicher", "D. Johnson"
+                        ],
+                        status:   "Finalized",
+                        publisher:  "http://open-services.net"
+          },
+          "OSLCCore": {
+              title:    "OSLC Core 3.0",
+              href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-overview-v3.html",
+              authors:  [
+                  "S. Speicher"
+                        ],
+                        status:   "WD",
+                        publisher:  "http://oasis-open.org"
+          },
+          "OSLCAuto21": {
+              title:    "OSLC Automation 2.1",
+              href:     "http://open-services.net/wiki/automation/OSLC-Automation-Specification-Version-2.1/",
+              authors:  [
+                  "J. Arwe", "M. Pain"
+                        ],
+                        status:   "Finalization",
+                        publisher:  "http://open-services.net"
+          },
+      },
+	};
+</script>
+<style type="text/css">
+	#intro h3 {
+		font-size: 250%;
+		color: #9999CC
+	}
+	
+	#intro h3 .secno {
+		display: none;
+	}
+	
+	.intro-graphic {
+		float:left;
+		margin-right: 14px;
+		margin-bottom: 14px;
+	}
+	
+	.clearfix {
+	}
+	.clearfix:before, .clearfix:after {
+		content: "";
+		display: table;
+		line-height: 0;
+	}
+	.clearfix:after {
+		clear: both;
+	}
+</style>
+</head>
+<body>
+	<section id='abstract'>
+		<p>This specification builds on the OSLC Core Specification [[OSLCCore]] to define the resources and operations supported by an Open Services for Lifecycle Collaboration (OSLC) Automation provider.</p>
+	</section>
+	<section id='sotd'>
+		<p>Current in-progress editor's draft, expect change.</p>
+	</section>
+	
+	<section id='toc'></section>	
+	<hr/>
+
+	<section id='intro' class='informative'>
+		<h2>Introduction</h2>
+
+<p>Automation, as referenced in this specification, refers to the use of IT systems such as servers, workstations and smart hand-held devices to improve efficiency and reduce the need for manual human interactions in the software development, test, deployment, and operations lifecycle <!-- TODO: Also systems -->. See the Automation Scenarios page for examples from the build, test, deployment, and operations disciplines.</p>
+
+<p>Automation resources define automation plans, automation requests and automation results of the software development, test, deployment, and operations lifecycle. They represent individual resources as well as their relationships to other automation resources and to other linked resources outside of the automation domain. The intent of this specification is to define the set of HTTP-based RESTful interfaces in terms of HTTP methods: GET, POST, PUT and DELETE, HTTP response codes, MIME type handling and resource formats. The capabilities of the interface definitions are driven by key integration scenarios and therefore don't represent a complete setup of operations on resources or resource types. The resource formats and operations may not match exactly the native models supported by automation service providers but are intended to be compatible with them.</p>
+
+<p>
+There are three primary actions involved in OSLC Automation:
+</p>
+
+<section class="clearfix">
+<h3>Obtain or discover an Automation Plan</h3>
+<img src="images/intro_find_plan.svg" class="intro-graphic" />
+<p>An Automation Plan (<a href="#TODO">definition</a>, <a href="#TODO">properties</a>) represents an automated process that can be executed or triggered. Almost all uses OSLC Automation will start with getting hold of the URI for an Automation Plan from the server. If the user is present, the primary way to achieve this is using an <a href="#TODO">Automation Plan Selection Dialog</a>. If the user is not present, the primary way to achieve this is using an <a href="#TODO">Automation Plan Query Capability</a>.</p>
+<p>Other means of achieving this include: <a href="#TODO">OSLC Actions</a> (for when finding the plan from another OSLC or RDF resource), <a href="#TODO">Automation Plan Creation Dialog</a> (when creating a derivative plan on the server), and manually entering an Automatoin Plan's URL.</p>
+</section>
+
+<section class="clearfix">
+<h3>Create an Automation Request</h3>
+<img src="images/intro_create_request.svg" class="intro-graphic" />
+<p>An Automation Request (<a href="#TODO">definition</a>, <a href="#TODO">properties</a>) represents a request to execute an Automation Plan. All uses of OSLC Automation will involve an Automation Requst, and in most cases these are created explicitly by the client on the server. If the user is present, the primary way to achieve this is using an <a href="#TODO">Automation Request Creation Dialog</a>. If the user is not present, the primary way to achieve this is using an <a href="#TODO">Automation Request Creation Factory</a>.</p>
+<p>Other ways to achieve this include: using a <a href="#TODO">deferred-execution Automation Result Creation Dialog</a> (for when the user is present at configuration time, but the client is to be responsible for storing the Automation Result representation and for submitting it to a Creation Factory at a later time when the user is not present), and <a href="#TODO">using an Automation Result as the status monitor for an HTTP '202 Accepted' response</a>.
+</section>
+
+<section class="clearfix">
+<h3>Track the Automation Result</h3>
+<img src="images/intro_track_results.svg" class="intro-graphic" style="margin-bottom: 0px;" />
+<p>An Automation Result (<a href="#TODO">definition</a>, <a href="#TODO">properties</a>) represents the results of executing an Automation Plan. All uses of OSLC Automation will involve an Automation Result, and in most cases these are created by the server. Whether the user is present or not, the primary way to find the Automation Result is using an <a href="#TODO">Automation Result Query Capability</a>.</p>
+<p>Other means of finding an Automation Result include: <a href="#TODO">multi-typing the Automation Request as an Automation Result</a> (when execution is synchronous), and using an <a href="#TODO">Automation Result Selection Dialog</a> (when the user is looking for an Automation Result for a previous Automation Request).</p>
+</section>
+
+<p>
+</p>
+		
+	</section>
+
+	<section id="terms">
+		<h1>Terminology</h1>
+		<p>Terminology is based on W3C Linked Data Platform [[LDP]], W3C's
+			Architecture of the World Wide Web [[WEBARCH]] and Hyper-text
+			Transfer Protocol [[HTTP11]].</p>
+			
+		<dl class="glossary">
+			<dt>Automation Server</dt>
+			<dd>OSLC Server that also supports this OSLC Automation specification. See OSLC Server [[OSLCCore]].</dd>
+
+			<dt>Automation Client</dt>
+			<dd>OSLC Client that also supports this specification. See OSLC Server [[OSLCCore]].</dd>
+
+			<dt>Domain</dt>
+			<dd>A topic area of a specific focus area and/or collection of disciplines.  Often OASIS OSLC-affiliated TCs are organized
+			around a domain.</dd>
+			<!-- TODO <br/>
+			<p><strong>Some industry terms that are often referred to (not exhaustive):</strong></p>
+						
+			<dt><a href="http://en.wikipedia.org/wiki/Systems_engineering">Systems Engineering</a></dt>
+			<dd>an interdisciplinary field of engineering that focuses on how to design and manage complex 
+			engineering systems over their life cycles.</dd>
+
+			<dt><a href="http://en.wikipedia.org/wiki/DevOps">DevOps</a></dt>
+			<dd>A software development method that stresses communication, collaboration and integration between 
+			software developers and Information Technology(IT) professionals.</dd>
+			
+			<dt><a href="http://en.wikipedia.org/wiki/IT_service_management">IT Service Management (ITSM)</a></dt>
+			<dd>the implementation and management of quality information technology services. IT service management is 
+			performed by IT service providers through people, process and information technology.</dd>-->
+		</dl>
+
+		<section id='deprecatedterms'>
+		<h2>Deprecated terms</h2>
+		<p>In previous revisions of OSLC Automation [[OSLCAuto21]], there was
+			terminology used based that may longer be relevant, accurate or
+			needed anymore. Some of those deprecated terms are:
+		<dl class="glossary">
+			<dt>Provider (<em>deprecated</em>)</dt>
+			<dd>See Automation Server.</dd>
+
+			<dt>Consumer (<em>deprecated</em>)</dt>
+			<dd>See Automation Client.</dd>
+		</dl>
+		</section>
+	</section>
+
+	<section class='informative'>
+		<h2>Goals/Motivation</h2>
+		
+		<p>In addition to the goals in [OSLCCore]:</p>
+		
+		<!--<em class='loc-heading'>Scenario-driven</em>
+		<p>Every capability or vocabulary term should be linked back to
+			key integration scenarios that motivate its need. These are important
+			not only for knowing the correct specification content is being
+			developed but also to assist with implementers understanding the
+			intended usage.</p>-->
+	</section>
+
+	<section class='informative'>
+		<h2>Basic concepts</h2>
+		<p>(Expanding on the 3 main types and the 3 steps outlined in the intro)</p>
+	</section>
+
+	<section class='informative'>
+		<h2>Capability</h2>
+	</section>
+	
+	<section class='appendix informative'>
+		<h2>Acknowledgements</h2>
+		<p>Many thanks to OSLC Core TC for contributions and feedback.</p>
+		<p>The images in the introduction section are part of <a href="https://github.com/google/material-design-icons">Google Material Design system icons pack</a>, modified by the OASIS OSLC Automation TC. The originals and the modifications are licenced under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>.
+	</section>
+</body>
+</html>
