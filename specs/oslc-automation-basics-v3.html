@@ -51,6 +51,15 @@
                         status:   "Finalization",
                         publisher:  "http://open-services.net"
           },
+		  "202Accepted": {
+			title: "Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content, section 6.3.3: HTTP 202 Accepted",
+			href: "https://tools.ietf.org/html/rfc7231#section-6.3.3",
+			authors: [
+				"R. Fielding", "J. Reschke"
+			],
+			status: "Proposed Standard",
+			publisher: "https://ietf.org/"
+		}
       },
 	};
 </script>
@@ -201,7 +210,16 @@ There are three primary actions involved in OSLC Automation:
 
 	<section class='informative'>
 		<h2>Basic concepts</h2>
-		<p>(Expanding on the 3 main types and the 3 steps outlined in the intro)</p>
+		<p>The diagram below shows the relationships between Automation Resources.</p>
+		<img src="images/oslc_automation_resources.png" alt="The relationships between Automation Resources" />
+		<p>In normal use, a client will discover an Automation Plan on the server, create an Automation Request for it, then -to determine the results of the execution - find the single Automation Result for that Automation Request and track it until it reaches a final state.</p>
+		<p>Common variations include:
+			<ul>
+				<li>Instead of the client explicitly requesting creation of an Automation Request, the Automation Request may be returned as the status monitor for an HTTP response with status code "202 Accepted". [[202Accepted]]</li>
+				<li>The Automation Request and Automation Result may be the same resource, especially if the execution is synchronous to the HTTP request that created the Automation Request.</li>
+				<li>There may be multiple Automation Results for one Automation Request, for example if the server has allowed it to be confiured to run multiple times or on a repeating schedule.</li>
+			</ul>
+		</p>
 	</section>
 
 	<section class='informative'>
