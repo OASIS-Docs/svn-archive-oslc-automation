@@ -42,6 +42,15 @@
                         status:   "WD",
                         publisher:  "http://oasis-open.org"
           },
+		  "DelegatedDialogs": {
+			title: "",
+			href: "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/dialogs-v3.html",
+			authors: [
+				"S. Padgett", "S. Speicher"
+			],
+			status: "OASIS Committee Specification Early Working Draft",
+			publisher: "http://oasis-open.org"
+		  },
           "OSLCAuto21": {
               title:    "OSLC Automation 2.1",
               href:     "http://open-services.net/wiki/automation/OSLC-Automation-Specification-Version-2.1/",
@@ -59,6 +68,13 @@
 			],
 			status: "Proposed Standard",
 			publisher: "https://ietf.org/"
+		},
+		"ResourceShapes": {
+			title: "",
+			href: "http://www.w3.org/Submission/2014/SUBM-shapes-20140211/",
+			authors: ["A. Ryman"],
+			status: "W3C Member Submission",
+			publisher: "http://w3.org/"
 		}
       },
 	};
@@ -206,6 +222,13 @@ There are three primary actions involved in OSLC Automation:
 			not only for knowing the correct specification content is being
 			developed but also to assist with implementers understanding the
 			intended usage.</p>-->
+			
+		<em class='loc-heading'>Scenarios</em>
+		<p>Support the following scenarios:</p>
+		<ul>
+			<li id="scenario-synchronous-execuiton"><a href="#TODO">Sychronous execution</a> (synchronous to the HTTP request that creates the Automation Request).</li>
+			<li id="scenario-scheduled-execution"><a href="#TODO">Scheduled execution</a> (server-controlled).</li>
+		</ul>
 	</section>
 
 	<section class='informative'>
@@ -222,8 +245,59 @@ There are three primary actions involved in OSLC Automation:
 		</p>
 	</section>
 
-	<section class='informative'>
-		<h2>Capability</h2>
+	<section>
+		<h2>Capabilities</h2>
+		
+		<section id="automation-plan-selection-dialog">
+			<h3>Automation Plan Selection Dialog</h3>
+			<table>
+				<tr>
+					<th>Operation</th>
+					<td>Retrieval</td>
+				</tr>
+				<tr>
+					<th>Resource</th>
+					<td>Automation Plan</td>
+				</tr>
+				<tr>
+					<th>Usage</th>
+					<td>User present</td>
+				</tr>
+			</table>
+			
+			<p>An Automation Plan Selection Dialog provides an embeddable UI that allows the user to select one or more Automation Plan resources.</p>
+			<p>Selection Dialogs are defined by [[DelegatedDialogs]]. Automation Plan Selection Dialogs return URLs to Automation Plan resources that match the <a href="shape-automation-plan">Automation Plan Resource Shape</a>.
+		</section>
+		
+		<section id="automation-plan-selection-dialog">
+			<h3>Automation Plan Query Capability</h3>
+			<table>
+				<tr>
+					<th>Operation</th>
+					<td>List/Retrieval</td>
+				</tr>
+				<tr>
+					<th>Resource</th>
+					<td>Automation Plan</td>
+				</tr>
+				<tr>
+					<th>Usage</th>
+					<td>User absent<br/>(or user present when <a href="automation-plan-selection-dialog">Selection Dialog</a> unavailable or unsuitable)</td>
+				</tr>
+			</table>
+			<p>TODO: OSLC V2 Query Capabilities are presumable being replaced by something from LDP - but I can't find an equivalent in the LDP spec.</p>
+		</section>
+	</section>
+	
+	<section id="resource-shapes">
+		<h2>Resource Shapes</h2>
+		<p>Resource shapes set expectations about what properties to expect on resources of a particular type across an integration boundary that is using this specification for interoperability. however, they are not strict restrictions, so clients should always be programmed defensively to be able to cope gracefully with resources that do not match these shapes.</p>
+		<p>The concept and vocabulary of Resource Shapes are defined in [[ResourceShapes]].</p>
+		
+		<section id="shape-automation-plan">
+			<h3>Automation Plan Resource Shape</h3>
+			<p>TODO: <em>Minimal</em> reosurce shape for AutoPlans.</p>
+		</section>
 	</section>
 	
 	<section class='appendix informative'>
