@@ -139,14 +139,14 @@ There are three primary actions involved in OSLC Automation:
 <section class="clearfix">
 <h3>Create an Automation Request</h3>
 <img src="images/intro_create_request.svg" class="intro-graphic" />
-<p>An Automation Request (<a href="#term-automation-request">definition</a>, <a href="#TODO">properties</a>) represents a request to execute an Automation Plan. All uses of OSLC Automation will involve an Automation Requst, and in most cases these are created explicitly by the client on the server. If the user is present, the primary way to achieve this is using an <a href="#TODO">Automation Request Creation Dialog</a>. If the user is not present, the primary way to achieve this is using an <a href="#TODO">Automation Request Creation Factory</a>.</p>
+<p>An Automation Request (<a href="#term-automation-request">definition</a>, <a href="#TODO">properties</a>) represents a request to execute an Automation Plan. Almost all uses of OSLC Automation will involve an Automation Requst, and in most cases these are created explicitly by the client on the server. If the user is present, the primary way to achieve this is using an <a href="#TODO">Automation Request Creation Dialog</a>. If the user is not present, the primary way to achieve this is using an <a href="#TODO">Automation Request Creation Factory</a>.</p>
 <p>Other ways to achieve this include: using a <a href="#TODO">deferred-execution Automation Result Creation Dialog</a> (for when the user is present at configuration time, but the client is to be responsible for storing the Automation Result representation and for submitting it to a Creation Factory at a later time when the user is not present), and <a href="#TODO">using an Automation Result as the status monitor for an HTTP '202 Accepted' response</a>.
 </section>
 
 <section class="clearfix">
 <h3>Track the Automation Result</h3>
 <img src="images/intro_track_results.svg" class="intro-graphic" style="margin-bottom: 0px;" />
-<p>An Automation Result (<a href="#term-automation-result">definition</a>, <a href="#TODO">properties</a>) represents the results of executing an Automation Plan. All uses of OSLC Automation will involve an Automation Result, and in most cases these are created by the server. Whether the user is present or not, the primary way to find the Automation Result is using an <a href="#TODO">Automation Result Query Capability</a>.</p>
+<p>An Automation Result (<a href="#term-automation-result">definition</a>, <a href="#TODO">properties</a>) represents the results of executing an Automation Plan. Almost all uses of OSLC Automation will involve an Automation Result, and in most cases these are created by the server. Whether the user is present or not, the primary way to find the Automation Result is using an <a href="#TODO">Automation Result Query Capability</a>.</p>
 <p>Other means of finding an Automation Result include: <a href="#TODO">multi-typing the Automation Request as an Automation Result</a> (when execution is synchronous), and using an <a href="#TODO">Automation Result Selection Dialog</a> (when the user is looking for an Automation Result for a previous Automation Request).</p>
 </section>
 
